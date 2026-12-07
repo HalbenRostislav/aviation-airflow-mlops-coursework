@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Data, large ML binaries & Docker runtime state
+data/raw/
+docker/pgdata/
+docker/mlruns/
+docker/airflow_logs/
+mlruns/
+artifacts/mlruns/
+artifacts/features.parquet
+artifacts/pdf_preview*/
+artifacts/*.pdf
+
+# Coursework manuscript drafts & generated Word files
+docs/manuscript*/
+scripts/
+Coursework_*.docx
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# Local tooling & IDE
+.agents/
+AGENTS.md
+skills-lock.json
+node_modules/
+.ipynb_checkpoints/
+.vscode/
+.idea/

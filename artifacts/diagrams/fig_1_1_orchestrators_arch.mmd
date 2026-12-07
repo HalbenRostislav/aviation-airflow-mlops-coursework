@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph AF["Apache Airflow 2.10.5 (DAG-орієнтований)"]
+        direction TB
+        AF_UI["Webserver UI + REST API"] --> AF_DB[("Metadata DB\n(PostgreSQL)")]
+        AF_SCH["Scheduler\n(статичний парсинг DAG)"] --> AF_DB
+        AF_SCH --> AF_EX["LocalExecutor / Workers\n(процеси на вузлі)"]
+        AF_EX --> AF_T["@task (TaskFlow API)\n+ XCom (метадані)"]
+    end
+
+    subgraph PR["Prefect 3 (Гібридний потік виконання)"]
+        direction TB
+        PR_API["Control Plane\n(Prefect API / Ephemeral SQLite)"] -. "стан і телеметрія" .-> PR_FLOW["@flow (динамічний Python-граф\nу runtime)"]
+        PR_FLOW --> PR_TASK["@task (кешування, повтори,\nасинхронне виконання)"]
+    end
+
+    subgraph LG["Luigi 3 (Цільово-файлова модель)"]
+        direction TB
+        LG_SCH["Central / Local Scheduler"] --> LG_TASK["luigi.Task\n(requires / output / run)"]
+        LG_TASK --> LG_TGT[("Target State\n(LocalTarget / DB Marker)")]
+    end
+
+    classDef af fill:#eef6ff,stroke:#1d4ed8,stroke-width:1.5px,color:#0f172a
+    classDef pr fill:#ecfdf5,stroke:#047857,stroke-width:1.5px,color:#0f172a
+    classDef lg fill:#fff7ed,stroke:#c2410c,stroke-width:1.5px,color:#0f172a
+    class AF_UI,AF_DB,AF_SCH,AF_EX,AF_T af
+    class PR_API,PR_FLOW,PR_TASK pr
+    class LG_SCH,LG_TASK,LG_TGT lg

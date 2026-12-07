@@ -1,0 +1,86 @@
+erDiagram
+    dim_date {
+        INT date_sk PK
+        DATE flight_date
+        INT year
+        INT quarter
+        INT month
+        INT day
+        INT day_of_week
+        TEXT day_name
+        BOOLEAN is_weekend
+        TEXT season
+    }
+
+    dim_airline {
+        SERIAL airline_sk PK
+        TEXT carrier_code UK
+        TEXT airline_name
+        INT total_flights
+        DOUBLE avg_dep_delay
+        DOUBLE avg_arr_delay
+        DOUBLE delay_rate_15m
+    }
+
+    dim_airport {
+        SERIAL airport_sk PK
+        TEXT iata_code UK
+        TEXT airport_name
+        DOUBLE lat
+        DOUBLE lon
+        DOUBLE altitude_ft
+        DOUBLE tz_offset
+        BOOLEAN is_nyc_hub
+    }
+
+    fact_flights {
+        BIGSERIAL flight_sk PK
+        TEXT flight_key UK
+        INT date_sk FK
+        INT airline_sk FK
+        INT origin_airport_sk FK
+        INT dest_airport_sk FK
+        TEXT route_code
+        INT sched_dep_hour
+        DOUBLE dep_delay_min
+        DOUBLE arr_delay_min
+        DOUBLE distance_miles
+        DOUBLE temp_f
+        DOUBLE wind_speed_mph
+        DOUBLE precip_in
+        DOUBLE visib_miles
+        SMALLINT is_delayed_15m
+    }
+
+    dim_route_clusters {
+        SERIAL route_cluster_sk PK
+        TEXT route_code UK
+        TEXT origin_iata
+        TEXT dest_iata
+        INT total_flights
+        DOUBLE avg_arr_delay
+        DOUBLE delay_rate_15m
+        DOUBLE pct_bad_weather
+        INT cluster_id
+        TEXT cluster_label
+        DOUBLE silhouette_sample
+    }
+
+    ml_flight_predictions {
+        BIGSERIAL prediction_id PK
+        BIGINT flight_sk FK
+        TEXT model_name
+        TEXT model_version
+        DOUBLE predicted_prob
+        SMALLINT predicted_delay_15m
+        SMALLINT actual_delay_15m
+        TEXT risk_tier
+        TIMESTAMP predicted_at
+    }
+
+    dim_date ||--o{ fact_flights : "date_sk"
+    dim_airline ||--o{ fact_flights : "airline_sk"
+    dim_airport ||--o{ fact_flights : "origin_airport_sk"
+    dim_airport ||--o{ fact_flights : "dest_airport_sk"
+    fact_flights ||--o{ ml_flight_predictions : "flight_sk"
+    dim_route_clusters }o--|| fact_flights : "route_code"

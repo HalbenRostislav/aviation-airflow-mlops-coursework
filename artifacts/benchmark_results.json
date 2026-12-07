@@ -1,0 +1,54 @@
+{
+  "benchmark_scope": "Bronze -> Silver ETL (186,481 raw -> 183,065 validated rows) against PostgreSQL 16 using shared src/silver_core.py",
+  "airflow": {
+    "version": "2.10.5 (LocalExecutor)",
+    "trials": 2,
+    "durations_sec": [7.01, 6.4],
+    "duration_sec": 6.705,
+    "std_duration_sec": 0.431,
+    "peak_ram_mb": 815.2,
+    "idle_ram_mb": 500.8,
+    "orchestration_loc": 50,
+    "orchestration_loc_note": "Full 6-task TaskFlow API DAG in dags/aviation_etl_ml_dag.py",
+    "all_task_durations_run1_sec": {
+      "ingest_bronze": 38.64,
+      "validate_and_clean_silver": 7.01,
+      "build_star_schema_gold": 23.44,
+      "feature_engineering": 4.65,
+      "train_and_register_ml": 215.36,
+      "batch_inference_to_gold": 9.5
+    },
+    "all_task_durations_run2_sec": {
+      "ingest_bronze": 33.44,
+      "validate_and_clean_silver": 6.4,
+      "build_star_schema_gold": 20.0,
+      "feature_engineering": 4.47,
+      "train_and_register_ml": 132.4,
+      "batch_inference_to_gold": 6.77
+    }
+  },
+  "prefect": {
+    "version": "3.3.7 (ephemeral local server)",
+    "trials": 3,
+    "rows_loaded": 183065,
+    "durations_sec": [33.094, 17.656, 16.667],
+    "duration_sec": 22.472,
+    "warm_mean_duration_sec": 17.162,
+    "std_duration_sec": 9.212,
+    "peak_ram_mb": 713.36,
+    "peak_ram_trials_mb": [710.5, 705.34, 724.25],
+    "orchestration_loc": 59
+  },
+  "luigi": {
+    "version": "3.8.1 (local scheduler)",
+    "trials": 3,
+    "rows_loaded": 183065,
+    "durations_sec": [8.481, 8.885, 8.411],
+    "duration_sec": 8.592,
+    "std_duration_sec": 0.256,
+    "peak_ram_mb": 612.63,
+    "peak_ram_trials_mb": [613.34, 606.58, 617.97],
+    "orchestration_loc": 71
+  },
+  "shared_silver_core_loc": 200
+}

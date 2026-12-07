@@ -1,0 +1,58 @@
+{
+  "total_rows": 183065,
+  "numeric_features": [
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "sched_dep_hour",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_peak_hour",
+    "distance_miles",
+    "sched_elapsed_min",
+    "aircraft_age",
+    "plane_seats",
+    "plane_engines",
+    "temp_f",
+    "dewp_f",
+    "humid_pct",
+    "wind_speed_mph",
+    "precip_in",
+    "visib_miles",
+    "pressure_mb",
+    "bad_weather_flag",
+    "origin_hourly_flights",
+    "dest_hourly_arrivals",
+    "origin_prev_dep_delay_rate",
+    "origin_prev_avg_dep_delay",
+    "carrier_hist_delay_rate",
+    "route_hist_delay_rate",
+    "dest_hist_delay_rate",
+    "origin_hour_hist_delay_rate"
+  ],
+  "categorical_features": [
+    "carrier_code",
+    "origin_iata",
+    "dest_iata"
+  ],
+  "target_col": "is_delayed_15m",
+  "split_counts": {
+    "train": 108359,
+    "test": 38447,
+    "val": 36259
+  },
+  "split_delay_rates": {
+    "test": 0.1378,
+    "train": 0.2269,
+    "val": 0.2431
+  },
+  "leakage_excluded_columns": [
+    "dep_delay_min",
+    "dep_time",
+    "arr_time",
+    "air_time_min"
+  ],
+  "elapsed_sec": 3.618
+}

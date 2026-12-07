@@ -1,0 +1,11 @@
+FROM apache/airflow:2.10.5
+
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+COPY requirements-airflow.txt /requirements-airflow.txt
+RUN pip install --no-cache-dir -r /requirements-airflow.txt
+RUN airflow version && python -c "import pandas, sklearn, lightgbm, xgboost, pandera, mlflow, rdata, psycopg2, psutil; print('ALL IMPORTS OK')"

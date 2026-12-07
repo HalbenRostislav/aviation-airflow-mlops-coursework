@@ -1,0 +1,21 @@
+flowchart LR
+    T1["1. ingest_bronze\nЗавантаження .rda -> bronze.*\n(COPY FROM STDIN)"] --> T2["2. validate_and_clean_silver\nОчищення + Pandera DQ\n-> data_quality_report.json"]
+    T2 --> T3["3. build_star_schema_gold\nПобудова Зірки: dim_* та\nfact_flights (JOIN weather)"]
+    T3 --> T4["4. feature_engineering\nДопольотні ознаки (без витоку):\nпогода, лаги черги, target encoding\n-> features.parquet"]
+    T4 --> T5["5. train_and_register_ml\nLR / RF / XGBoost / LightGBM\n+ K-Means -> MLflow Registry"]
+    T5 --> T6["6. batch_inference_to_gold\nЗавантаження @champion\n-> gold.ml_flight_predictions"]
+
+    subgraph FE["Конвеєр ознак (хронологічний розріз: січень–березень / квітень / травень)"]
+        F1["Часові та циклічні\n(hour_sin/cos, is_peak_hour)"]
+        F2["Повітряне судно й рейс\n(distance, sched_elapsed, age)"]
+        F3["Метеоумови в аеропорту\n(temp, wind, precip, visib)"]
+        F4["Завантаженість і лаги\n(prev_2h_dep_delay, hourly_flights)"]
+        F5["Байєсівське кодування\n(лише на train split)"]
+    end
+
+    T4 --- FE
+
+    classDef task fill:#eff6ff,stroke:#1d4ed8,stroke-width:1.5px
+    classDef feat fill:#f0fdf4,stroke:#15803d,stroke-width:1.2px
+    class T1,T2,T3,T4,T5,T6 task
+    class F1,F2,F3,F4,F5 feat

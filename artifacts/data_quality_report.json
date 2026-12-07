@@ -1,0 +1,103 @@
+{
+  "validated_at": "2026-12-07T10:36:17.746204+00:00",
+  "schema_framework": "pandera==0.22.1",
+  "raw_flights_rows": 186481,
+  "clean_flights_rows": 183065,
+  "dropped_cancelled_rows": 3410,
+  "dropped_outlier_rows": 6,
+  "dropped_duplicate_rows": 0,
+  "retention_rate_pct": 98.17,
+  "null_counts_before": {
+    "dep_time": 2788,
+    "dep_delay": 2788,
+    "arr_time": 2945,
+    "arr_delay": 3410,
+    "tailnum": 382,
+    "air_time": 3410
+  },
+  "null_counts_after": {
+    "dep_time": 0,
+    "dep_delay": 0,
+    "arr_time": 0,
+    "arr_delay": 0,
+    "tailnum": 0,
+    "air_time": 0
+  },
+  "raw_weather_rows": 10871,
+  "clean_weather_rows": 10871,
+  "weather_nulls_imputed": {
+    "temp": 2,
+    "dewp": 2,
+    "humid": 2,
+    "wind_speed": 299,
+    "precip": 0,
+    "pressure": 7,
+    "visib": 18
+  },
+  "missing_airports_enriched": [],
+  "pandera_checks": [
+    {
+      "table": "silver.flights_clean",
+      "check": "flight_key: unique & non-null",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.flights_clean",
+      "check": "year == 2023 & month in [1, 5]",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.flights_clean",
+      "check": "origin in {'EWR', 'JFK', 'LGA'}",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.flights_clean",
+      "check": "arr_delay & dep_delay in [-120, 1440] min",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.flights_clean",
+      "check": "distance > 0 & air_time > 0",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.flights_clean",
+      "check": "hour in [0, 23] & minute in [0, 59]",
+      "rows_checked": 183065,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.weather_clean",
+      "check": "temp in [-40, 130] F & humid in [0, 100] %",
+      "rows_checked": 10871,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.weather_clean",
+      "check": "wind_speed in [0, 100] mph & precip >= 0",
+      "rows_checked": 10871,
+      "status": "PASSED"
+    },
+    {
+      "table": "silver.weather_clean",
+      "check": "pressure in [900, 1080] mb & visib in [0, 20] mi",
+      "rows_checked": 10871,
+      "status": "PASSED"
+    }
+  ],
+  "all_checks_passed": true,
+  "silver_row_counts": {
+    "silver.flights_clean": 183065,
+    "silver.weather_clean": 10871,
+    "silver.airlines_clean": 14,
+    "silver.airports_clean": 1255,
+    "silver.planes_clean": 4840
+  },
+  "elapsed_sec": 5.36
+}

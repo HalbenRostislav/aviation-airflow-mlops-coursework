@@ -1,0 +1,315 @@
+{
+  "table_counts": {
+    "bronze.raw_flights": 186481,
+    "bronze.raw_weather": 10871,
+    "bronze.raw_airlines": 14,
+    "bronze.raw_airports": 1255,
+    "bronze.raw_planes": 4840,
+    "silver.flights_clean": 183065,
+    "silver.weather_clean": 10871,
+    "silver.airlines_clean": 14,
+    "silver.airports_clean": 1255,
+    "silver.planes_clean": 4840,
+    "gold.dim_date": 151,
+    "gold.dim_airline": 14,
+    "gold.dim_airport": 1255,
+    "gold.fact_flights": 183065,
+    "gold.dim_route_clusters": 221,
+    "gold.ml_flight_predictions": 38447
+  },
+  "overall_delay_rate_15m": 0.2114,
+  "hourly_stats": [
+    {
+      "sched_dep_hour": 5,
+      "flights": 1464,
+      "delay_rate": 0.1366,
+      "avg_arr_delay": -1.24
+    },
+    {
+      "sched_dep_hour": 6,
+      "flights": 11739,
+      "delay_rate": 0.1128,
+      "avg_arr_delay": -5.36
+    },
+    {
+      "sched_dep_hour": 7,
+      "flights": 11963,
+      "delay_rate": 0.1321,
+      "avg_arr_delay": -3.56
+    },
+    {
+      "sched_dep_hour": 8,
+      "flights": 12212,
+      "delay_rate": 0.1523,
+      "avg_arr_delay": -3.89
+    },
+    {
+      "sched_dep_hour": 9,
+      "flights": 13247,
+      "delay_rate": 0.1542,
+      "avg_arr_delay": -2.47
+    },
+    {
+      "sched_dep_hour": 10,
+      "flights": 10012,
+      "delay_rate": 0.1712,
+      "avg_arr_delay": -1.62
+    },
+    {
+      "sched_dep_hour": 11,
+      "flights": 10790,
+      "delay_rate": 0.1578,
+      "avg_arr_delay": -2.86
+    },
+    {
+      "sched_dep_hour": 12,
+      "flights": 9255,
+      "delay_rate": 0.1637,
+      "avg_arr_delay": -0.38
+    },
+    {
+      "sched_dep_hour": 13,
+      "flights": 10240,
+      "delay_rate": 0.1999,
+      "avg_arr_delay": 3.78
+    },
+    {
+      "sched_dep_hour": 14,
+      "flights": 11143,
+      "delay_rate": 0.2189,
+      "avg_arr_delay": 5.55
+    },
+    {
+      "sched_dep_hour": 15,
+      "flights": 12362,
+      "delay_rate": 0.2326,
+      "avg_arr_delay": 6.01
+    },
+    {
+      "sched_dep_hour": 16,
+      "flights": 11284,
+      "delay_rate": 0.234,
+      "avg_arr_delay": 5.49
+    },
+    {
+      "sched_dep_hour": 17,
+      "flights": 11784,
+      "delay_rate": 0.273,
+      "avg_arr_delay": 10.35
+    },
+    {
+      "sched_dep_hour": 18,
+      "flights": 11443,
+      "delay_rate": 0.2755,
+      "avg_arr_delay": 9.77
+    },
+    {
+      "sched_dep_hour": 19,
+      "flights": 11455,
+      "delay_rate": 0.2866,
+      "avg_arr_delay": 10.35
+    },
+    {
+      "sched_dep_hour": 20,
+      "flights": 10339,
+      "delay_rate": 0.3027,
+      "avg_arr_delay": 12.29
+    },
+    {
+      "sched_dep_hour": 21,
+      "flights": 8985,
+      "delay_rate": 0.3165,
+      "avg_arr_delay": 16.1
+    },
+    {
+      "sched_dep_hour": 22,
+      "flights": 3210,
+      "delay_rate": 0.3333,
+      "avg_arr_delay": 15.7
+    },
+    {
+      "sched_dep_hour": 23,
+      "flights": 138,
+      "delay_rate": 0.442,
+      "avg_arr_delay": 28.67
+    }
+  ],
+  "airline_stats": [
+    {
+      "carrier_code": "YX",
+      "airline_name": "Republic Airline",
+      "total_flights": 39293,
+      "avg_dep_delay": 3.671,
+      "avg_arr_delay": -5.048,
+      "delay_rate_15m": 0.1339
+    },
+    {
+      "carrier_code": "UA",
+      "airline_name": "United Air Lines Inc.",
+      "total_flights": 33600,
+      "avg_dep_delay": 16.812,
+      "avg_arr_delay": 9.45,
+      "delay_rate_15m": 0.2632
+    },
+    {
+      "carrier_code": "B6",
+      "airline_name": "JetBlue Airways",
+      "total_flights": 29646,
+      "avg_dep_delay": 19.483,
+      "avg_arr_delay": 11.09,
+      "delay_rate_15m": 0.2865
+    },
+    {
+      "carrier_code": "DL",
+      "airline_name": "Delta Air Lines Inc.",
+      "total_flights": 24309,
+      "avg_dep_delay": 14.776,
+      "avg_arr_delay": 1.664,
+      "delay_rate_15m": 0.1984
+    },
+    {
+      "carrier_code": "9E",
+      "airline_name": "Endeavor Air Inc.",
+      "total_flights": 21664,
+      "avg_dep_delay": 7.408,
+      "avg_arr_delay": -0.877,
+      "delay_rate_15m": 0.165
+    },
+    {
+      "carrier_code": "AA",
+      "airline_name": "American Airlines Inc.",
+      "total_flights": 17263,
+      "avg_dep_delay": 14.057,
+      "avg_arr_delay": 5.264,
+      "delay_rate_15m": 0.2102
+    },
+    {
+      "carrier_code": "NK",
+      "airline_name": "Spirit Air Lines",
+      "total_flights": 5754,
+      "avg_dep_delay": 18.709,
+      "avg_arr_delay": 11.123,
+      "delay_rate_15m": 0.2638
+    },
+    {
+      "carrier_code": "WN",
+      "airline_name": "Southwest Airlines Co.",
+      "total_flights": 4962,
+      "avg_dep_delay": 13.762,
+      "avg_arr_delay": 2.433,
+      "delay_rate_15m": 0.2064
+    },
+    {
+      "carrier_code": "AS",
+      "airline_name": "Alaska Airlines Inc.",
+      "total_flights": 3057,
+      "avg_dep_delay": 8.804,
+      "avg_arr_delay": -2.571,
+      "delay_rate_15m": 0.2009
+    },
+    {
+      "carrier_code": "OO",
+      "airline_name": "SkyWest Airlines Inc.",
+      "total_flights": 2569,
+      "avg_dep_delay": 19.673,
+      "avg_arr_delay": 14.711,
+      "delay_rate_15m": 0.2468
+    },
+    {
+      "carrier_code": "F9",
+      "airline_name": "Frontier Airlines Inc.",
+      "total_flights": 461,
+      "avg_dep_delay": 29.529,
+      "avg_arr_delay": 20.963,
+      "delay_rate_15m": 0.3623
+    },
+    {
+      "carrier_code": "G4",
+      "airline_name": "Allegiant Air",
+      "total_flights": 238,
+      "avg_dep_delay": -1.223,
+      "avg_arr_delay": -14.181,
+      "delay_rate_15m": 0.0756
+    },
+    {
+      "carrier_code": "HA",
+      "airline_name": "Hawaiian Airlines Inc.",
+      "total_flights": 148,
+      "avg_dep_delay": 23.784,
+      "avg_arr_delay": 27.074,
+      "delay_rate_15m": 0.527
+    },
+    {
+      "carrier_code": "MQ",
+      "airline_name": "Envoy Air",
+      "total_flights": 101,
+      "avg_dep_delay": 8.98,
+      "avg_arr_delay": 5.257,
+      "delay_rate_15m": 0.2079
+    }
+  ],
+  "monthly_stats": [
+    {
+      "month": 1,
+      "flights": 35447,
+      "delay_rate": 0.209,
+      "avg_arr_delay": 3.28
+    },
+    {
+      "month": 2,
+      "flights": 34083,
+      "delay_rate": 0.2165,
+      "avg_arr_delay": 3.24
+    },
+    {
+      "month": 3,
+      "flights": 38829,
+      "delay_rate": 0.2523,
+      "avg_arr_delay": 8.43
+    },
+    {
+      "month": 4,
+      "flights": 36259,
+      "delay_rate": 0.2431,
+      "avg_arr_delay": 9.26
+    },
+    {
+      "month": 5,
+      "flights": 38447,
+      "delay_rate": 0.1378,
+      "avg_arr_delay": -5.52
+    }
+  ],
+  "origin_stats": [
+    {
+      "iata_code": "LGA",
+      "flights": 68371,
+      "delay_rate": 0.1753,
+      "avg_arr_delay": -0.49
+    },
+    {
+      "iata_code": "EWR",
+      "flights": 58578,
+      "delay_rate": 0.2385,
+      "avg_arr_delay": 7.64
+    },
+    {
+      "iata_code": "JFK",
+      "flights": 56116,
+      "delay_rate": 0.2272,
+      "avg_arr_delay": 4.69
+    }
+  ],
+  "elapsed_sec": 19.244,
+  "inference_summary": {
+    "model_name": "flight_delay_classifier@champion",
+    "model_version": "2",
+    "predicted_rows": 38447,
+    "threshold": 0.51,
+    "risk_tier_counts": {
+      "Середній": 25361,
+      "Низький": 7851,
+      "Високий": 5235
+    }
+  }
+}

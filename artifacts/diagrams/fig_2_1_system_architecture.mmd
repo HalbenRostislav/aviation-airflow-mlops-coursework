@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph SRC["Зовнішні джерела даних"]
+        BTS["US DOT / BTS\n(flights.rda)"]
+        NOAA["NOAA Weather\n(weather.rda)"]
+        FAA["FAA / OpenFlights\n(airlines, airports, planes)"]
+    end
+
+    subgraph ORCH["Контейнер оркестрації: Apache Airflow 2.10.5 (LocalExecutor)"]
+        ING["1. ingest_bronze"]
+        VAL["2. validate_and_clean_silver\n(Pandera DQ)"]
+        GLD["3. build_star_schema_gold"]
+        FEA["4. feature_engineering"]
+        TRN["5. train_and_register_ml"]
+        INF["6. batch_inference_to_gold"]
+        ING --> VAL --> GLD --> FEA --> TRN --> INF
+    end
+
+    subgraph DWH["PostgreSQL 16 (DWH: aviation_dwh)"]
+        BRZ[("Схема bronze\n(сирі таблиці)")]
+        SLV[("Схема silver\n(очищені та валідовані)")]
+        GOLD[("Схема gold\n(Зірка + ML-прогнози)")]
+    end
+
+    subgraph MLOPS["MLflow 2.19.0 (Tracking & Registry)"]
+        EXP["Експерименти:\n4 класифікатори + K-Means"]
+        REG["Model Registry:\nflight_delay_classifier@champion"]
+        EXP --> REG
+    end
+
+    BTS & NOAA & FAA --> ING
+    ING --> BRZ
+    BRZ --> VAL --> SLV
+    SLV --> GLD --> GOLD
+    GOLD --> FEA --> TRN
+    TRN <--> MLOPS
+    REG --> INF --> GOLD
+
+    classDef src fill:#f8fafc,stroke:#475569,stroke-width:1.5px
+    classDef orch fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px
+    classDef dwh fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+    classDef ml fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px
+    class BTS,NOAA,FAA src
+    class ING,VAL,GLD,FEA,TRN,INF orch
+    class BRZ,SLV,GOLD dwh
+    class EXP,REG ml

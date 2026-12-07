@@ -1,0 +1,2089 @@
+{
+  "routes_clustered": 221,
+  "optimal_k": 3,
+  "best_metrics": {
+    "k": 3,
+    "inertia": 806.94,
+    "silhouette": 0.2474,
+    "davies_bouldin": 1.4468,
+    "calinski_harabasz": 70.11
+  },
+  "k_evaluation": [
+    {
+      "k": 2,
+      "inertia": 945.86,
+      "silhouette": 0.2735,
+      "davies_bouldin": 1.4094,
+      "calinski_harabasz": 88.01
+    },
+    {
+      "k": 3,
+      "inertia": 806.94,
+      "silhouette": 0.2474,
+      "davies_bouldin": 1.4468,
+      "calinski_harabasz": 70.11
+    },
+    {
+      "k": 4,
+      "inertia": 699.43,
+      "silhouette": 0.2372,
+      "davies_bouldin": 1.414,
+      "calinski_harabasz": 64.8
+    },
+    {
+      "k": 5,
+      "inertia": 630.9,
+      "silhouette": 0.208,
+      "davies_bouldin": 1.4314,
+      "calinski_harabasz": 59.5
+    },
+    {
+      "k": 6,
+      "inertia": 577.96,
+      "silhouette": 0.1777,
+      "davies_bouldin": 1.439,
+      "calinski_harabasz": 55.65
+    },
+    {
+      "k": 7,
+      "inertia": 544.56,
+      "silhouette": 0.2094,
+      "davies_bouldin": 1.3433,
+      "calinski_harabasz": 51.18
+    },
+    {
+      "k": 8,
+      "inertia": 510.6,
+      "silhouette": 0.1706,
+      "davies_bouldin": 1.3647,
+      "calinski_harabasz": 48.59
+    }
+  ],
+  "pca_explained_variance_ratio": [
+    0.4662,
+    0.1883
+  ],
+  "cluster_summary": [
+    {
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "route_count": 104,
+      "avg_flights": 514.7981,
+      "avg_distance": 671.0865,
+      "avg_arr_delay": -2.7791,
+      "avg_delay_rate": 0.1578,
+      "avg_bad_weather": 0.1171
+    },
+    {
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "route_count": 97,
+      "avg_flights": 1292.7526,
+      "avg_distance": 1091.701,
+      "avg_arr_delay": 6.3997,
+      "avg_delay_rate": 0.233,
+      "avg_bad_weather": 0.1384
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "route_count": 20,
+      "avg_flights": 197.45,
+      "avg_distance": 2120.55,
+      "avg_arr_delay": 17.2176,
+      "avg_delay_rate": 0.3771,
+      "avg_bad_weather": 0.1674
+    }
+  ],
+  "route_points": [
+    {
+      "route_code": "LGA-ORD",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.407,
+      "pca_2": 4.3159,
+      "delay_rate_15m": 0.1863,
+      "total_flights": 4390
+    },
+    {
+      "route_code": "JFK-LAX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.3572,
+      "pca_2": 2.6757,
+      "delay_rate_15m": 0.2234,
+      "total_flights": 4078
+    },
+    {
+      "route_code": "LGA-BOS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.8204,
+      "pca_2": 3.4592,
+      "delay_rate_15m": 0.1654,
+      "total_flights": 3700
+    },
+    {
+      "route_code": "LGA-ATL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.2411,
+      "pca_2": 2.7821,
+      "delay_rate_15m": 0.1734,
+      "total_flights": 3167
+    },
+    {
+      "route_code": "EWR-MCO",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5172,
+      "pca_2": 2.6669,
+      "delay_rate_15m": 0.2718,
+      "total_flights": 3079
+    },
+    {
+      "route_code": "JFK-SFO",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.1685,
+      "pca_2": 1.7197,
+      "delay_rate_15m": 0.2084,
+      "total_flights": 3004
+    },
+    {
+      "route_code": "LGA-DCA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.7851,
+      "pca_2": 2.8447,
+      "delay_rate_15m": 0.1467,
+      "total_flights": 2965
+    },
+    {
+      "route_code": "JFK-BOS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.8619,
+      "pca_2": 2.4862,
+      "delay_rate_15m": 0.2305,
+      "total_flights": 2941
+    },
+    {
+      "route_code": "JFK-MIA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.2686,
+      "pca_2": 1.9671,
+      "delay_rate_15m": 0.2446,
+      "total_flights": 2707
+    },
+    {
+      "route_code": "EWR-FLL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.7529,
+      "pca_2": 1.9895,
+      "delay_rate_15m": 0.2927,
+      "total_flights": 2532
+    },
+    {
+      "route_code": "EWR-ATL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.6023,
+      "pca_2": 2.2491,
+      "delay_rate_15m": 0.216,
+      "total_flights": 2523
+    },
+    {
+      "route_code": "LGA-DFW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.4902,
+      "pca_2": 1.889,
+      "delay_rate_15m": 0.2094,
+      "total_flights": 2445
+    },
+    {
+      "route_code": "LGA-MCO",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.0036,
+      "pca_2": 1.6961,
+      "delay_rate_15m": 0.2658,
+      "total_flights": 2393
+    },
+    {
+      "route_code": "LGA-MIA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.7526,
+      "pca_2": 1.9033,
+      "delay_rate_15m": 0.2255,
+      "total_flights": 2372
+    },
+    {
+      "route_code": "EWR-LAX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.1154,
+      "pca_2": 0.9597,
+      "delay_rate_15m": 0.2444,
+      "total_flights": 2320
+    },
+    {
+      "route_code": "EWR-ORD",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5528,
+      "pca_2": 2.155,
+      "delay_rate_15m": 0.2601,
+      "total_flights": 2268
+    },
+    {
+      "route_code": "LGA-CLT",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.0935,
+      "pca_2": 2.4716,
+      "delay_rate_15m": 0.146,
+      "total_flights": 2185
+    },
+    {
+      "route_code": "EWR-MIA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5231,
+      "pca_2": 1.4268,
+      "delay_rate_15m": 0.2994,
+      "total_flights": 2181
+    },
+    {
+      "route_code": "EWR-BOS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.3741,
+      "pca_2": 1.6684,
+      "delay_rate_15m": 0.2211,
+      "total_flights": 2157
+    },
+    {
+      "route_code": "JFK-MCO",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 2.8238,
+      "pca_2": 1.4428,
+      "delay_rate_15m": 0.3417,
+      "total_flights": 2040
+    },
+    {
+      "route_code": "JFK-RDU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.0386,
+      "pca_2": 1.4127,
+      "delay_rate_15m": 0.1956,
+      "total_flights": 2040
+    },
+    {
+      "route_code": "LGA-DEN",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.0661,
+      "pca_2": 1.0773,
+      "delay_rate_15m": 0.2006,
+      "total_flights": 2039
+    },
+    {
+      "route_code": "LGA-FLL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.4554,
+      "pca_2": 1.5121,
+      "delay_rate_15m": 0.2693,
+      "total_flights": 1987
+    },
+    {
+      "route_code": "LGA-BNA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.3449,
+      "pca_2": 1.2079,
+      "delay_rate_15m": 0.2033,
+      "total_flights": 1972
+    },
+    {
+      "route_code": "LGA-STL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.4161,
+      "pca_2": 1.0245,
+      "delay_rate_15m": 0.1379,
+      "total_flights": 1791
+    },
+    {
+      "route_code": "LGA-DTW",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.2153,
+      "pca_2": 1.431,
+      "delay_rate_15m": 0.1414,
+      "total_flights": 1754
+    },
+    {
+      "route_code": "JFK-FLL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 2.0615,
+      "pca_2": 1.0064,
+      "delay_rate_15m": 0.2833,
+      "total_flights": 1733
+    },
+    {
+      "route_code": "EWR-SFO",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.2801,
+      "pca_2": 0.3809,
+      "delay_rate_15m": 0.2465,
+      "total_flights": 1724
+    },
+    {
+      "route_code": "EWR-CLT",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.2559,
+      "pca_2": 1.6889,
+      "delay_rate_15m": 0.2503,
+      "total_flights": 1714
+    },
+    {
+      "route_code": "EWR-PBI",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.0886,
+      "pca_2": 0.9503,
+      "delay_rate_15m": 0.2744,
+      "total_flights": 1680
+    },
+    {
+      "route_code": "LGA-RDU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.3697,
+      "pca_2": 1.4408,
+      "delay_rate_15m": 0.188,
+      "total_flights": 1660
+    },
+    {
+      "route_code": "JFK-ATL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.764,
+      "pca_2": 1.3721,
+      "delay_rate_15m": 0.2462,
+      "total_flights": 1629
+    },
+    {
+      "route_code": "EWR-DFW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.645,
+      "pca_2": 0.9378,
+      "delay_rate_15m": 0.2777,
+      "total_flights": 1527
+    },
+    {
+      "route_code": "LGA-IAH",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.3565,
+      "pca_2": 0.5641,
+      "delay_rate_15m": 0.1795,
+      "total_flights": 1504
+    },
+    {
+      "route_code": "EWR-TPA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.6564,
+      "pca_2": 0.7305,
+      "delay_rate_15m": 0.2396,
+      "total_flights": 1461
+    },
+    {
+      "route_code": "LGA-PIT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.0867,
+      "pca_2": 0.9508,
+      "delay_rate_15m": 0.1055,
+      "total_flights": 1431
+    },
+    {
+      "route_code": "EWR-DTW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.4895,
+      "pca_2": 1.277,
+      "delay_rate_15m": 0.1556,
+      "total_flights": 1388
+    },
+    {
+      "route_code": "JFK-BUF",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.4422,
+      "pca_2": 0.6927,
+      "delay_rate_15m": 0.2243,
+      "total_flights": 1382
+    },
+    {
+      "route_code": "JFK-SJU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.742,
+      "pca_2": 0.0836,
+      "delay_rate_15m": 0.2842,
+      "total_flights": 1376
+    },
+    {
+      "route_code": "EWR-IAH",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9266,
+      "pca_2": 0.4773,
+      "delay_rate_15m": 0.2533,
+      "total_flights": 1370
+    },
+    {
+      "route_code": "LGA-CMH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.6381,
+      "pca_2": 0.8642,
+      "delay_rate_15m": 0.1288,
+      "total_flights": 1366
+    },
+    {
+      "route_code": "JFK-CLT",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.2675,
+      "pca_2": 0.918,
+      "delay_rate_15m": 0.1546,
+      "total_flights": 1345
+    },
+    {
+      "route_code": "EWR-DEN",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.1397,
+      "pca_2": 0.2418,
+      "delay_rate_15m": 0.279,
+      "total_flights": 1312
+    },
+    {
+      "route_code": "EWR-PIT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.4003,
+      "pca_2": 0.5247,
+      "delay_rate_15m": 0.1573,
+      "total_flights": 1297
+    },
+    {
+      "route_code": "EWR-LAS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.9703,
+      "pca_2": 0.0121,
+      "delay_rate_15m": 0.3053,
+      "total_flights": 1225
+    },
+    {
+      "route_code": "EWR-RDU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.1674,
+      "pca_2": 0.5048,
+      "delay_rate_15m": 0.2278,
+      "total_flights": 1216
+    },
+    {
+      "route_code": "LGA-PBI",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.6539,
+      "pca_2": 0.4753,
+      "delay_rate_15m": 0.2414,
+      "total_flights": 1189
+    },
+    {
+      "route_code": "JFK-LAS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5238,
+      "pca_2": -0.0959,
+      "delay_rate_15m": 0.2445,
+      "total_flights": 1182
+    },
+    {
+      "route_code": "JFK-DCA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.6021,
+      "pca_2": 0.7404,
+      "delay_rate_15m": 0.1453,
+      "total_flights": 1170
+    },
+    {
+      "route_code": "JFK-SEA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.9501,
+      "pca_2": -0.5925,
+      "delay_rate_15m": 0.1226,
+      "total_flights": 1166
+    },
+    {
+      "route_code": "LGA-IND",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.2855,
+      "pca_2": 0.5923,
+      "delay_rate_15m": 0.1352,
+      "total_flights": 1161
+    },
+    {
+      "route_code": "LGA-TPA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.1314,
+      "pca_2": 0.4726,
+      "delay_rate_15m": 0.2057,
+      "total_flights": 1157
+    },
+    {
+      "route_code": "JFK-ORD",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9439,
+      "pca_2": 0.8921,
+      "delay_rate_15m": 0.2014,
+      "total_flights": 1147
+    },
+    {
+      "route_code": "JFK-PBI",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.0374,
+      "pca_2": 0.4336,
+      "delay_rate_15m": 0.3448,
+      "total_flights": 1105
+    },
+    {
+      "route_code": "JFK-PHX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.7691,
+      "pca_2": -0.6533,
+      "delay_rate_15m": 0.2325,
+      "total_flights": 1058
+    },
+    {
+      "route_code": "EWR-RSW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.3288,
+      "pca_2": 0.1012,
+      "delay_rate_15m": 0.2284,
+      "total_flights": 1055
+    },
+    {
+      "route_code": "JFK-TPA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5955,
+      "pca_2": 0.4224,
+      "delay_rate_15m": 0.2629,
+      "total_flights": 1050
+    },
+    {
+      "route_code": "EWR-PHX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.6294,
+      "pca_2": -0.1933,
+      "delay_rate_15m": 0.2305,
+      "total_flights": 1050
+    },
+    {
+      "route_code": "JFK-DTW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.932,
+      "pca_2": 0.5092,
+      "delay_rate_15m": 0.236,
+      "total_flights": 1034
+    },
+    {
+      "route_code": "LGA-MDW",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.6527,
+      "pca_2": 0.2281,
+      "delay_rate_15m": 0.1935,
+      "total_flights": 1018
+    },
+    {
+      "route_code": "LGA-MCI",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.6529,
+      "pca_2": 0.0646,
+      "delay_rate_15m": 0.1939,
+      "total_flights": 1016
+    },
+    {
+      "route_code": "LGA-CVG",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.6272,
+      "pca_2": 0.3431,
+      "delay_rate_15m": 0.1354,
+      "total_flights": 1012
+    },
+    {
+      "route_code": "LGA-CLE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.9851,
+      "pca_2": 0.3802,
+      "delay_rate_15m": 0.1265,
+      "total_flights": 1012
+    },
+    {
+      "route_code": "JFK-BNA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9437,
+      "pca_2": 0.4597,
+      "delay_rate_15m": 0.2194,
+      "total_flights": 1012
+    },
+    {
+      "route_code": "LGA-RIC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7281,
+      "pca_2": 0.4073,
+      "delay_rate_15m": 0.1343,
+      "total_flights": 1005
+    },
+    {
+      "route_code": "JFK-CMH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.4386,
+      "pca_2": 0.1161,
+      "delay_rate_15m": 0.1174,
+      "total_flights": 1005
+    },
+    {
+      "route_code": "JFK-AUS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.3301,
+      "pca_2": 0.1358,
+      "delay_rate_15m": 0.2341,
+      "total_flights": 1004
+    },
+    {
+      "route_code": "EWR-CVG",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4466,
+      "pca_2": 0.4657,
+      "delay_rate_15m": 0.1799,
+      "total_flights": 984
+    },
+    {
+      "route_code": "JFK-SAN",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.926,
+      "pca_2": -0.7454,
+      "delay_rate_15m": 0.2312,
+      "total_flights": 982
+    },
+    {
+      "route_code": "EWR-MSP",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.3085,
+      "pca_2": 0.6802,
+      "delay_rate_15m": 0.207,
+      "total_flights": 976
+    },
+    {
+      "route_code": "JFK-ORF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.6226,
+      "pca_2": 0.6135,
+      "delay_rate_15m": 0.131,
+      "total_flights": 962
+    },
+    {
+      "route_code": "LGA-MSP",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.213,
+      "pca_2": 0.1709,
+      "delay_rate_15m": 0.1448,
+      "total_flights": 960
+    },
+    {
+      "route_code": "EWR-IND",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4714,
+      "pca_2": 0.2032,
+      "delay_rate_15m": 0.1989,
+      "total_flights": 945
+    },
+    {
+      "route_code": "LGA-CHS",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.1135,
+      "pca_2": 0.1302,
+      "delay_rate_15m": 0.1783,
+      "total_flights": 942
+    },
+    {
+      "route_code": "EWR-BNA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.1652,
+      "pca_2": 0.0937,
+      "delay_rate_15m": 0.2388,
+      "total_flights": 934
+    },
+    {
+      "route_code": "EWR-CLE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.5879,
+      "pca_2": 0.2212,
+      "delay_rate_15m": 0.1931,
+      "total_flights": 927
+    },
+    {
+      "route_code": "EWR-IAD",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.1064,
+      "pca_2": 0.4485,
+      "delay_rate_15m": 0.2915,
+      "total_flights": 909
+    },
+    {
+      "route_code": "JFK-SLC",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.0785,
+      "pca_2": -0.0406,
+      "delay_rate_15m": 0.2253,
+      "total_flights": 892
+    },
+    {
+      "route_code": "JFK-IND",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.7986,
+      "pca_2": -0.0515,
+      "delay_rate_15m": 0.1409,
+      "total_flights": 880
+    },
+    {
+      "route_code": "EWR-SJU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.7903,
+      "pca_2": 0.0612,
+      "delay_rate_15m": 0.2991,
+      "total_flights": 876
+    },
+    {
+      "route_code": "EWR-AUS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.4878,
+      "pca_2": -0.4972,
+      "delay_rate_15m": 0.2713,
+      "total_flights": 855
+    },
+    {
+      "route_code": "JFK-ROC",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.7257,
+      "pca_2": 0.008,
+      "delay_rate_15m": 0.2541,
+      "total_flights": 850
+    },
+    {
+      "route_code": "JFK-JAX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.644,
+      "pca_2": -0.1729,
+      "delay_rate_15m": 0.2432,
+      "total_flights": 847
+    },
+    {
+      "route_code": "EWR-CMH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.7953,
+      "pca_2": 0.2385,
+      "delay_rate_15m": 0.1764,
+      "total_flights": 822
+    },
+    {
+      "route_code": "JFK-DFW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 2.1849,
+      "pca_2": 0.1692,
+      "delay_rate_15m": 0.2506,
+      "total_flights": 806
+    },
+    {
+      "route_code": "LGA-JAX",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.468,
+      "pca_2": -0.1837,
+      "delay_rate_15m": 0.2072,
+      "total_flights": 801
+    },
+    {
+      "route_code": "JFK-BTV",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.8756,
+      "pca_2": 0.1078,
+      "delay_rate_15m": 0.2516,
+      "total_flights": 791
+    },
+    {
+      "route_code": "JFK-CHS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.0336,
+      "pca_2": 0.0443,
+      "delay_rate_15m": 0.1922,
+      "total_flights": 791
+    },
+    {
+      "route_code": "LGA-GSO",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.418,
+      "pca_2": 0.2273,
+      "delay_rate_15m": 0.15,
+      "total_flights": 780
+    },
+    {
+      "route_code": "EWR-MSY",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.7251,
+      "pca_2": -0.1884,
+      "delay_rate_15m": 0.2683,
+      "total_flights": 779
+    },
+    {
+      "route_code": "EWR-SEA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.0273,
+      "pca_2": -0.843,
+      "delay_rate_15m": 0.2,
+      "total_flights": 765
+    },
+    {
+      "route_code": "LGA-ORF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.23,
+      "pca_2": 0.6327,
+      "delay_rate_15m": 0.131,
+      "total_flights": 756
+    },
+    {
+      "route_code": "JFK-CLE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.5786,
+      "pca_2": -0.0044,
+      "delay_rate_15m": 0.1581,
+      "total_flights": 740
+    },
+    {
+      "route_code": "LGA-MSY",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.1134,
+      "pca_2": -0.3634,
+      "delay_rate_15m": 0.2463,
+      "total_flights": 739
+    },
+    {
+      "route_code": "LGA-ILM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.98,
+      "pca_2": 0.1265,
+      "delay_rate_15m": 0.1236,
+      "total_flights": 736
+    },
+    {
+      "route_code": "JFK-PIT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.8867,
+      "pca_2": -0.0094,
+      "delay_rate_15m": 0.1297,
+      "total_flights": 725
+    },
+    {
+      "route_code": "JFK-SYR",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9001,
+      "pca_2": 0.1504,
+      "delay_rate_15m": 0.2542,
+      "total_flights": 720
+    },
+    {
+      "route_code": "LGA-BUF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.1577,
+      "pca_2": 0.0721,
+      "delay_rate_15m": 0.1132,
+      "total_flights": 707
+    },
+    {
+      "route_code": "EWR-CHS",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.0423,
+      "pca_2": 0.0147,
+      "delay_rate_15m": 0.2306,
+      "total_flights": 707
+    },
+    {
+      "route_code": "JFK-SAV",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.4193,
+      "pca_2": -0.2994,
+      "delay_rate_15m": 0.2361,
+      "total_flights": 699
+    },
+    {
+      "route_code": "LGA-PWM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.2883,
+      "pca_2": 0.0296,
+      "delay_rate_15m": 0.1303,
+      "total_flights": 683
+    },
+    {
+      "route_code": "EWR-JAX",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.0334,
+      "pca_2": -0.3231,
+      "delay_rate_15m": 0.2399,
+      "total_flights": 671
+    },
+    {
+      "route_code": "EWR-SAN",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.8584,
+      "pca_2": -0.3804,
+      "delay_rate_15m": 0.274,
+      "total_flights": 668
+    },
+    {
+      "route_code": "EWR-SRQ",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.7191,
+      "pca_2": -0.2287,
+      "delay_rate_15m": 0.2621,
+      "total_flights": 641
+    },
+    {
+      "route_code": "JFK-CVG",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.3363,
+      "pca_2": 0.0122,
+      "delay_rate_15m": 0.1174,
+      "total_flights": 639
+    },
+    {
+      "route_code": "LGA-SDF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.0773,
+      "pca_2": -0.066,
+      "delay_rate_15m": 0.1211,
+      "total_flights": 636
+    },
+    {
+      "route_code": "JFK-DEN",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.6974,
+      "pca_2": -0.5548,
+      "delay_rate_15m": 0.2773,
+      "total_flights": 631
+    },
+    {
+      "route_code": "LGA-CHO",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.6277,
+      "pca_2": 0.2847,
+      "delay_rate_15m": 0.1375,
+      "total_flights": 618
+    },
+    {
+      "route_code": "LGA-ROC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7255,
+      "pca_2": 0.2537,
+      "delay_rate_15m": 0.1348,
+      "total_flights": 586
+    },
+    {
+      "route_code": "JFK-RSW",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.2329,
+      "pca_2": -0.4455,
+      "delay_rate_15m": 0.2682,
+      "total_flights": 563
+    },
+    {
+      "route_code": "EWR-DCA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.4201,
+      "pca_2": -0.0139,
+      "delay_rate_15m": 0.103,
+      "total_flights": 563
+    },
+    {
+      "route_code": "LGA-MEM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7167,
+      "pca_2": -0.5092,
+      "delay_rate_15m": 0.1473,
+      "total_flights": 543
+    },
+    {
+      "route_code": "LGA-RSW",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.3255,
+      "pca_2": -0.0234,
+      "delay_rate_15m": 0.183,
+      "total_flights": 541
+    },
+    {
+      "route_code": "JFK-MSP",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.021,
+      "pca_2": -0.12,
+      "delay_rate_15m": 0.2218,
+      "total_flights": 532
+    },
+    {
+      "route_code": "LGA-DAL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.5438,
+      "pca_2": -0.8107,
+      "delay_rate_15m": 0.1996,
+      "total_flights": 531
+    },
+    {
+      "route_code": "LGA-SAV",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.0073,
+      "pca_2": -0.0966,
+      "delay_rate_15m": 0.2167,
+      "total_flights": 526
+    },
+    {
+      "route_code": "JFK-IAD",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 2.1952,
+      "pca_2": 0.8908,
+      "delay_rate_15m": 0.2356,
+      "total_flights": 522
+    },
+    {
+      "route_code": "LGA-MKE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.9833,
+      "pca_2": -0.4387,
+      "delay_rate_15m": 0.1547,
+      "total_flights": 517
+    },
+    {
+      "route_code": "LGA-SYR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.4876,
+      "pca_2": 0.1326,
+      "delay_rate_15m": 0.1545,
+      "total_flights": 492
+    },
+    {
+      "route_code": "LGA-PVD",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.6709,
+      "pca_2": -0.0075,
+      "delay_rate_15m": 0.1365,
+      "total_flights": 491
+    },
+    {
+      "route_code": "LGA-ALB",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.9051,
+      "pca_2": -0.1782,
+      "delay_rate_15m": 0.1718,
+      "total_flights": 489
+    },
+    {
+      "route_code": "JFK-PWM",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.0295,
+      "pca_2": 0.0491,
+      "delay_rate_15m": 0.1711,
+      "total_flights": 485
+    },
+    {
+      "route_code": "LGA-BGR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.5073,
+      "pca_2": 0.27,
+      "delay_rate_15m": 0.1405,
+      "total_flights": 484
+    },
+    {
+      "route_code": "LGA-BTV",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.0251,
+      "pca_2": -0.2603,
+      "delay_rate_15m": 0.1452,
+      "total_flights": 482
+    },
+    {
+      "route_code": "LGA-MYR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.0077,
+      "pca_2": -0.1579,
+      "delay_rate_15m": 0.1772,
+      "total_flights": 474
+    },
+    {
+      "route_code": "JFK-MSY",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.2866,
+      "pca_2": -0.6181,
+      "delay_rate_15m": 0.1781,
+      "total_flights": 466
+    },
+    {
+      "route_code": "EWR-BUF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.1202,
+      "pca_2": -0.2103,
+      "delay_rate_15m": 0.2462,
+      "total_flights": 463
+    },
+    {
+      "route_code": "LGA-BDL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.6049,
+      "pca_2": -0.1224,
+      "delay_rate_15m": 0.1231,
+      "total_flights": 463
+    },
+    {
+      "route_code": "EWR-SDF",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.3535,
+      "pca_2": -0.488,
+      "delay_rate_15m": 0.1667,
+      "total_flights": 444
+    },
+    {
+      "route_code": "JFK-RIC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": 0.0311,
+      "pca_2": -0.4549,
+      "delay_rate_15m": 0.2138,
+      "total_flights": 435
+    },
+    {
+      "route_code": "EWR-SAV",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.1479,
+      "pca_2": -0.3882,
+      "delay_rate_15m": 0.2345,
+      "total_flights": 435
+    },
+    {
+      "route_code": "JFK-ORH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4067,
+      "pca_2": -0.4012,
+      "delay_rate_15m": 0.2222,
+      "total_flights": 432
+    },
+    {
+      "route_code": "JFK-BWI",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.239,
+      "pca_2": 0.3705,
+      "delay_rate_15m": 0.1578,
+      "total_flights": 431
+    },
+    {
+      "route_code": "EWR-PWM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.0322,
+      "pca_2": -0.4207,
+      "delay_rate_15m": 0.1308,
+      "total_flights": 428
+    },
+    {
+      "route_code": "EWR-SNA",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.4815,
+      "pca_2": -1.3358,
+      "delay_rate_15m": 0.26,
+      "total_flights": 427
+    },
+    {
+      "route_code": "EWR-MYR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.505,
+      "pca_2": -0.3055,
+      "delay_rate_15m": 0.2118,
+      "total_flights": 425
+    },
+    {
+      "route_code": "LGA-AVL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.966,
+      "pca_2": -0.6141,
+      "delay_rate_15m": 0.1354,
+      "total_flights": 421
+    },
+    {
+      "route_code": "LGA-GSP",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.2898,
+      "pca_2": -0.3968,
+      "delay_rate_15m": 0.171,
+      "total_flights": 421
+    },
+    {
+      "route_code": "EWR-GSO",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7739,
+      "pca_2": -0.5398,
+      "delay_rate_15m": 0.1565,
+      "total_flights": 409
+    },
+    {
+      "route_code": "EWR-ORF",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.08,
+      "pca_2": 0.8995,
+      "delay_rate_15m": 0.2039,
+      "total_flights": 407
+    },
+    {
+      "route_code": "LGA-HOU",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.0507,
+      "pca_2": -0.6618,
+      "delay_rate_15m": 0.2655,
+      "total_flights": 403
+    },
+    {
+      "route_code": "LGA-TYS",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.7479,
+      "pca_2": -0.3738,
+      "delay_rate_15m": 0.1939,
+      "total_flights": 392
+    },
+    {
+      "route_code": "EWR-EYW",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.1759,
+      "pca_2": -0.7996,
+      "delay_rate_15m": 0.1636,
+      "total_flights": 385
+    },
+    {
+      "route_code": "JFK-PDX",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.6095,
+      "pca_2": -0.8294,
+      "delay_rate_15m": 0.1989,
+      "total_flights": 362
+    },
+    {
+      "route_code": "EWR-GSP",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.7769,
+      "pca_2": -0.0275,
+      "delay_rate_15m": 0.1588,
+      "total_flights": 359
+    },
+    {
+      "route_code": "EWR-SLC",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.936,
+      "pca_2": 0.0198,
+      "delay_rate_15m": 0.3343,
+      "total_flights": 344
+    },
+    {
+      "route_code": "EWR-MKE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4373,
+      "pca_2": -0.1927,
+      "delay_rate_15m": 0.1888,
+      "total_flights": 339
+    },
+    {
+      "route_code": "EWR-ROC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4246,
+      "pca_2": -0.5046,
+      "delay_rate_15m": 0.2404,
+      "total_flights": 337
+    },
+    {
+      "route_code": "EWR-MCI",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.5904,
+      "pca_2": -0.3765,
+      "delay_rate_15m": 0.3012,
+      "total_flights": 332
+    },
+    {
+      "route_code": "EWR-BTV",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4079,
+      "pca_2": -0.4038,
+      "delay_rate_15m": 0.2362,
+      "total_flights": 309
+    },
+    {
+      "route_code": "EWR-PDX",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.162,
+      "pca_2": -1.2913,
+      "delay_rate_15m": 0.211,
+      "total_flights": 308
+    },
+    {
+      "route_code": "LGA-IAD",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.5721,
+      "pca_2": -0.1256,
+      "delay_rate_15m": 0.1452,
+      "total_flights": 303
+    },
+    {
+      "route_code": "JFK-STT",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.1115,
+      "pca_2": 0.1054,
+      "delay_rate_15m": 0.16,
+      "total_flights": 300
+    },
+    {
+      "route_code": "JFK-MKE",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.217,
+      "pca_2": -0.3683,
+      "delay_rate_15m": 0.2483,
+      "total_flights": 298
+    },
+    {
+      "route_code": "JFK-MCI",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.5569,
+      "pca_2": -0.6031,
+      "delay_rate_15m": 0.2222,
+      "total_flights": 297
+    },
+    {
+      "route_code": "EWR-MEM",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.3561,
+      "pca_2": -0.7524,
+      "delay_rate_15m": 0.2619,
+      "total_flights": 294
+    },
+    {
+      "route_code": "JFK-BQN",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 2.733,
+      "pca_2": -1.0974,
+      "delay_rate_15m": 0.3584,
+      "total_flights": 293
+    },
+    {
+      "route_code": "LGA-OMA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.9922,
+      "pca_2": -0.8153,
+      "delay_rate_15m": 0.1911,
+      "total_flights": 293
+    },
+    {
+      "route_code": "EWR-GRR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": 0.1529,
+      "pca_2": -0.6992,
+      "delay_rate_15m": 0.2708,
+      "total_flights": 288
+    },
+    {
+      "route_code": "EWR-PVD",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.6441,
+      "pca_2": -0.5427,
+      "delay_rate_15m": 0.2153,
+      "total_flights": 288
+    },
+    {
+      "route_code": "JFK-BGR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.607,
+      "pca_2": -0.5686,
+      "delay_rate_15m": 0.1742,
+      "total_flights": 287
+    },
+    {
+      "route_code": "JFK-ITH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.1523,
+      "pca_2": -0.4366,
+      "delay_rate_15m": 0.2043,
+      "total_flights": 279
+    },
+    {
+      "route_code": "JFK-HNL",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.4674,
+      "pca_2": -2.7591,
+      "delay_rate_15m": 0.3732,
+      "total_flights": 276
+    },
+    {
+      "route_code": "LGA-ROA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.5633,
+      "pca_2": -0.413,
+      "delay_rate_15m": 0.1387,
+      "total_flights": 274
+    },
+    {
+      "route_code": "LGA-SRQ",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.5259,
+      "pca_2": -0.3021,
+      "delay_rate_15m": 0.2564,
+      "total_flights": 273
+    },
+    {
+      "route_code": "EWR-SAT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.5665,
+      "pca_2": -1.0548,
+      "delay_rate_15m": 0.1333,
+      "total_flights": 270
+    },
+    {
+      "route_code": "EWR-SYR",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.6409,
+      "pca_2": 1.1462,
+      "delay_rate_15m": 0.2201,
+      "total_flights": 268
+    },
+    {
+      "route_code": "LGA-GRR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.1744,
+      "pca_2": -0.521,
+      "delay_rate_15m": 0.1203,
+      "total_flights": 266
+    },
+    {
+      "route_code": "EWR-ALB",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.214,
+      "pca_2": -0.3611,
+      "delay_rate_15m": 0.166,
+      "total_flights": 265
+    },
+    {
+      "route_code": "LGA-XNA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.1427,
+      "pca_2": -0.6855,
+      "delay_rate_15m": 0.1673,
+      "total_flights": 263
+    },
+    {
+      "route_code": "LGA-OKC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.4527,
+      "pca_2": -1.0062,
+      "delay_rate_15m": 0.2137,
+      "total_flights": 262
+    },
+    {
+      "route_code": "LGA-SCE",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.2776,
+      "pca_2": -0.1995,
+      "delay_rate_15m": 0.1336,
+      "total_flights": 262
+    },
+    {
+      "route_code": "LGA-BGM",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": -0.1148,
+      "pca_2": 0.6334,
+      "delay_rate_15m": 0.1744,
+      "total_flights": 258
+    },
+    {
+      "route_code": "LGA-DAY",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -3.2806,
+      "pca_2": -0.4512,
+      "delay_rate_15m": 0.085,
+      "total_flights": 247
+    },
+    {
+      "route_code": "EWR-MHT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.6176,
+      "pca_2": -0.5935,
+      "delay_rate_15m": 0.1609,
+      "total_flights": 230
+    },
+    {
+      "route_code": "EWR-MDT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.8328,
+      "pca_2": -0.6097,
+      "delay_rate_15m": 0.2126,
+      "total_flights": 207
+    },
+    {
+      "route_code": "LGA-BHM",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.0322,
+      "pca_2": 0.164,
+      "delay_rate_15m": 0.1773,
+      "total_flights": 203
+    },
+    {
+      "route_code": "EWR-STL",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.928,
+      "pca_2": -0.2968,
+      "delay_rate_15m": 0.2383,
+      "total_flights": 193
+    },
+    {
+      "route_code": "EWR-ILM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.4017,
+      "pca_2": -0.6676,
+      "delay_rate_15m": 0.1658,
+      "total_flights": 193
+    },
+    {
+      "route_code": "JFK-IAH",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 2.2875,
+      "pca_2": -1.1205,
+      "delay_rate_15m": 0.328,
+      "total_flights": 186
+    },
+    {
+      "route_code": "JFK-SAT",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.5426,
+      "pca_2": -1.1304,
+      "delay_rate_15m": 0.2807,
+      "total_flights": 171
+    },
+    {
+      "route_code": "LGA-LIT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7971,
+      "pca_2": -1.1431,
+      "delay_rate_15m": 0.1346,
+      "total_flights": 156
+    },
+    {
+      "route_code": "EWR-BGR",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.8423,
+      "pca_2": 0.0738,
+      "delay_rate_15m": 0.1538,
+      "total_flights": 156
+    },
+    {
+      "route_code": "LGA-CAE",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9059,
+      "pca_2": 0.2871,
+      "delay_rate_15m": 0.2105,
+      "total_flights": 152
+    },
+    {
+      "route_code": "JFK-SNA",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.1028,
+      "pca_2": -2.049,
+      "delay_rate_15m": 0.1523,
+      "total_flights": 151
+    },
+    {
+      "route_code": "EWR-HNL",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.9878,
+      "pca_2": -2.4746,
+      "delay_rate_15m": 0.26,
+      "total_flights": 150
+    },
+    {
+      "route_code": "EWR-MSN",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.7435,
+      "pca_2": 0.2497,
+      "delay_rate_15m": 0.3733,
+      "total_flights": 150
+    },
+    {
+      "route_code": "JFK-SRQ",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.7581,
+      "pca_2": -1.0802,
+      "delay_rate_15m": 0.3221,
+      "total_flights": 149
+    },
+    {
+      "route_code": "EWR-SMF",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 2.7517,
+      "pca_2": -1.3389,
+      "delay_rate_15m": 0.3649,
+      "total_flights": 148
+    },
+    {
+      "route_code": "JFK-SMF",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.6754,
+      "pca_2": -1.8863,
+      "delay_rate_15m": 0.473,
+      "total_flights": 148
+    },
+    {
+      "route_code": "JFK-ONT",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 5.1543,
+      "pca_2": -1.8465,
+      "delay_rate_15m": 0.5306,
+      "total_flights": 147
+    },
+    {
+      "route_code": "EWR-BQN",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 5.1637,
+      "pca_2": 0.0316,
+      "delay_rate_15m": 0.449,
+      "total_flights": 147
+    },
+    {
+      "route_code": "LGA-MSN",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.5577,
+      "pca_2": -0.6278,
+      "delay_rate_15m": 0.1172,
+      "total_flights": 145
+    },
+    {
+      "route_code": "JFK-PSE",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 3.4814,
+      "pca_2": -1.5814,
+      "delay_rate_15m": 0.4366,
+      "total_flights": 142
+    },
+    {
+      "route_code": "LGA-TUL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.7127,
+      "pca_2": -0.9189,
+      "delay_rate_15m": 0.1752,
+      "total_flights": 137
+    },
+    {
+      "route_code": "JFK-BUR",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.8867,
+      "pca_2": -1.7379,
+      "delay_rate_15m": 0.3088,
+      "total_flights": 136
+    },
+    {
+      "route_code": "EWR-AVL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.045,
+      "pca_2": -1.1085,
+      "delay_rate_15m": 0.1259,
+      "total_flights": 135
+    },
+    {
+      "route_code": "LGA-EYW",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.0209,
+      "pca_2": -1.5103,
+      "delay_rate_15m": 0.3383,
+      "total_flights": 133
+    },
+    {
+      "route_code": "EWR-STT",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.5743,
+      "pca_2": -1.035,
+      "delay_rate_15m": 0.1288,
+      "total_flights": 132
+    },
+    {
+      "route_code": "LGA-DSM",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.976,
+      "pca_2": -1.1381,
+      "delay_rate_15m": 0.1639,
+      "total_flights": 122
+    },
+    {
+      "route_code": "LGA-ORH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.1742,
+      "pca_2": -0.3663,
+      "delay_rate_15m": 0.1488,
+      "total_flights": 121
+    },
+    {
+      "route_code": "JFK-PSP",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 2.8558,
+      "pca_2": -1.7944,
+      "delay_rate_15m": 0.3592,
+      "total_flights": 103
+    },
+    {
+      "route_code": "JFK-EGE",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 1.0909,
+      "pca_2": -0.8272,
+      "delay_rate_15m": 0.1739,
+      "total_flights": 92
+    },
+    {
+      "route_code": "EWR-JAC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": 0.2662,
+      "pca_2": -1.2832,
+      "delay_rate_15m": 0.2209,
+      "total_flights": 86
+    },
+    {
+      "route_code": "EWR-PHL",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.2424,
+      "pca_2": -0.7731,
+      "delay_rate_15m": 0.1744,
+      "total_flights": 86
+    },
+    {
+      "route_code": "EWR-BZN",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.9554,
+      "pca_2": -1.8013,
+      "delay_rate_15m": 0.0833,
+      "total_flights": 84
+    },
+    {
+      "route_code": "EWR-AVP",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.2296,
+      "pca_2": -0.6909,
+      "delay_rate_15m": 0.0964,
+      "total_flights": 83
+    },
+    {
+      "route_code": "LGA-HHH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -3.6558,
+      "pca_2": -0.9022,
+      "delay_rate_15m": 0.0366,
+      "total_flights": 82
+    },
+    {
+      "route_code": "EWR-EGE",
+      "cluster_id": 1,
+      "cluster_label": "Високотрафікові хабові маршрути",
+      "pca_1": 0.9786,
+      "pca_2": -0.8737,
+      "delay_rate_15m": 0.2222,
+      "total_flights": 81
+    },
+    {
+      "route_code": "EWR-RIC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.6131,
+      "pca_2": -0.7752,
+      "delay_rate_15m": 0.1184,
+      "total_flights": 76
+    },
+    {
+      "route_code": "JFK-SJC",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.0337,
+      "pca_2": -1.8696,
+      "delay_rate_15m": 0.2576,
+      "total_flights": 66
+    },
+    {
+      "route_code": "EWR-HHH",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -0.9591,
+      "pca_2": -0.6359,
+      "delay_rate_15m": 0.1818,
+      "total_flights": 66
+    },
+    {
+      "route_code": "JFK-ABQ",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.3684,
+      "pca_2": -1.2322,
+      "delay_rate_15m": 0.3692,
+      "total_flights": 65
+    },
+    {
+      "route_code": "EWR-MTJ",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 0.9472,
+      "pca_2": -1.7176,
+      "delay_rate_15m": 0.3636,
+      "total_flights": 55
+    },
+    {
+      "route_code": "EWR-VPS",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.4926,
+      "pca_2": -1.4658,
+      "delay_rate_15m": 0.0889,
+      "total_flights": 45
+    },
+    {
+      "route_code": "EWR-TYS",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -4.6369,
+      "pca_2": -0.6574,
+      "delay_rate_15m": 0.0227,
+      "total_flights": 44
+    },
+    {
+      "route_code": "JFK-ACK",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -2.243,
+      "pca_2": -0.1366,
+      "delay_rate_15m": 0.1667,
+      "total_flights": 42
+    },
+    {
+      "route_code": "JFK-BZN",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 1.9148,
+      "pca_2": -1.9306,
+      "delay_rate_15m": 0.2368,
+      "total_flights": 38
+    },
+    {
+      "route_code": "LGA-ACK",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -4.5009,
+      "pca_2": -0.6947,
+      "delay_rate_15m": 0.0571,
+      "total_flights": 35
+    },
+    {
+      "route_code": "JFK-RNO",
+      "cluster_id": 2,
+      "cluster_label": "Високоризикові проблемні маршрути",
+      "pca_1": 8.0515,
+      "pca_2": -2.5278,
+      "delay_rate_15m": 0.6176,
+      "total_flights": 34
+    },
+    {
+      "route_code": "EWR-OAK",
+      "cluster_id": 0,
+      "cluster_label": "Низькоризикові стабільні маршрути",
+      "pca_1": -1.7793,
+      "pca_2": -1.6914,
+      "delay_rate_15m": 0.2,
+      "total_flights": 30
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+CREATE DATABASE airflow;
+CREATE DATABASE mlflow;
+CREATE DATABASE aviation_dwh;
+
+\connect aviation_dwh;
+
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE SCHEMA IF NOT EXISTS silver;
+CREATE SCHEMA IF NOT EXISTS gold;

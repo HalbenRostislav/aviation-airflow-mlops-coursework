@@ -1,0 +1,44 @@
+{
+  "prefect": {
+    "trials": 3,
+    "rows_loaded": 183065,
+    "durations_sec": [
+      33.094,
+      17.656,
+      16.667
+    ],
+    "mean_duration_sec": 22.472,
+    "std_duration_sec": 9.212,
+    "peak_ram_mb": [
+      710.5,
+      705.34,
+      724.25
+    ],
+    "mean_peak_ram_mb": 713.36,
+    "orchestration_loc": 59
+  },
+  "luigi": {
+    "trials": 3,
+    "rows_loaded": 183065,
+    "durations_sec": [
+      8.481,
+      8.885,
+      8.411
+    ],
+    "mean_duration_sec": 8.592,
+    "std_duration_sec": 0.256,
+    "peak_ram_mb": [
+      613.34,
+      606.58,
+      617.97
+    ],
+    "mean_peak_ram_mb": 612.63,
+    "orchestration_loc": 71
+  },
+  "loc": {
+    "airflow_full_dag_loc": 50,
+    "prefect_bronze_to_silver_loc": 59,
+    "luigi_bronze_to_silver_loc": 71,
+    "shared_silver_core_loc": 200
+  }
+}
