@@ -1,0 +1,98 @@
+[
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "ingest_bronze",
+    "state": "success",
+    "duration_sec": 56.46,
+    "start_date": "2026-12-08 07:09:29.045024+00",
+    "end_date": "2026-12-08 07:10:25.504685+00"
+  },
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "validate_and_clean_silver",
+    "state": "success",
+    "duration_sec": 11.18,
+    "start_date": "2026-12-08 07:10:26.806329+00",
+    "end_date": "2026-12-08 07:10:37.989851+00"
+  },
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "build_star_schema_gold",
+    "state": "success",
+    "duration_sec": 39.81,
+    "start_date": "2026-12-08 07:10:38.782911+00",
+    "end_date": "2026-12-08 07:11:18.590862+00"
+  },
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "feature_engineering",
+    "state": "success",
+    "duration_sec": 7.13,
+    "start_date": "2026-12-08 07:11:19.599674+00",
+    "end_date": "2026-12-08 07:11:26.733395+00"
+  },
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "train_and_register_ml",
+    "state": "success",
+    "duration_sec": 189.68,
+    "start_date": "2026-12-08 07:11:27.774398+00",
+    "end_date": "2026-12-08 07:14:37.458497+00"
+  },
+  {
+    "run_id": "scheduled__2026-12-07T00:00:00+00:00",
+    "task_id": "batch_inference_to_gold",
+    "state": "success",
+    "duration_sec": 9.49,
+    "start_date": "2026-12-08 07:14:38.693769+00",
+    "end_date": "2026-12-08 07:14:48.182479+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "ingest_bronze",
+    "state": "success",
+    "duration_sec": 57.51,
+    "start_date": "2026-12-08 07:15:16.726445+00",
+    "end_date": "2026-12-08 07:16:14.237656+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "validate_and_clean_silver",
+    "state": "success",
+    "duration_sec": 10.58,
+    "start_date": "2026-12-08 07:16:14.996164+00",
+    "end_date": "2026-12-08 07:16:25.574918+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "build_star_schema_gold",
+    "state": "success",
+    "duration_sec": 38.27,
+    "start_date": "2026-12-08 07:16:26.401355+00",
+    "end_date": "2026-12-08 07:17:04.667274+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "feature_engineering",
+    "state": "success",
+    "duration_sec": 7.28,
+    "start_date": "2026-12-08 07:17:05.834352+00",
+    "end_date": "2026-12-08 07:17:13.109476+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "train_and_register_ml",
+    "state": "success",
+    "duration_sec": 3836.99,
+    "start_date": "2026-12-08 07:17:14.804985+00",
+    "end_date": "2026-12-08 08:21:11.792154+00"
+  },
+  {
+    "run_id": "manual__2026-12-08T07:15:16+00:00",
+    "task_id": "batch_inference_to_gold",
+    "state": "success",
+    "duration_sec": 10.23,
+    "start_date": "2026-12-08 08:21:12.865743+00",
+    "end_date": "2026-12-08 08:21:23.095645+00"
+  }
+]

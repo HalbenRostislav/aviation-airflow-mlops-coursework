@@ -9,27 +9,34 @@
 
 ## Архітектура та технологічний стек
 - **Сховище даних (DWH):** `PostgreSQL 16` (`bronze`, `silver`, `gold`: `dim_date`, `dim_airline`, `dim_airport`, `dim_route_clusters`, `fact_flights`, `ml_flight_predictions`)
-- **Оркестрація:** `Apache Airflow 2.10.5` (`LocalExecutor`, TaskFlow API `@dag`/`@task`) + бенчмарк на `Prefect 3` та `Luigi 3`
-- **Валідація якості даних:** `Pandera` зі збереженням звіту у `artifacts/data_quality_report.json`
-- **Машинне навчання та MLOps:** `scikit-learn`, `XGBoost`, `LightGBM` (класифікація затримок >15 хв + кластеризація маршрутів K-Means), `MLflow 2.19.0` (Tracking + Model Registry)
-- **Дані:** реальний відкритий набір даних US DOT/BTS + NOAA + FAA (`nycflights23`, січень–травень 2023 р.)
+- **Оркестрація:** `Apache Airflow 2.10.5` (`LocalExecutor`, TaskFlow API `@dag`/`@task`) + уніфікований 6-прогінний бенчмарк на `Prefect 3.3.7` та `Luigi 3.8.1` (ідентичні 5 таблиць Silver = 200 045 рядків + Pandera DQ)
+- **Якість даних та ідемпотентність:** `Pandera 0.22.1` (`artifacts/data_quality_report.json`), причинна імпутація погоди без часового витоку, криптографічна SHA-256 перевірка ідемпотентності всіх 16 таблиць (`src/verify_idempotency.py`, `artifacts/idempotency_report.json`)
+- **Машинне навчання та MLOps:** `scikit-learn`, `XGBoost`, `LightGBM` (горизонт прогнозування `T - 2 год`, причинне expanding-window кодування, суворий протокол Val-відбору й одноразового фінального тесту чемпіона `LightGBM`, кластеризація маршрутів K-Means), `MLflow 2.19.0` (Tracking + Model Registry)
+- **Дані:** реальний відкритий набір даних US DOT/BTS + NOAA + FAA (`nycflights23`, 186 481 запис, січень–травень 2023 р.)
 
 ## Структура проєкту
 ```text
-├── dags/                  # Airflow DAG (aviation_etl_ml_pipeline)
+├── .env.example           # Шаблон змінних середовища (паролі й ключі без хардкоду)
+├── dags/                  # Airflow DAGs (aviation_etl_ml_pipeline, aviation_silver_benchmark)
 ├── docker/                # docker-compose.yml, Dockerfiles, init-db SQL
 ├── sql/                   # DDL-скрипти для bronze / silver / gold
-├── src/                   # ETL, Pandera DQ, Feature Engineering, ML, Inference, Benchmark, Visuals
+├── src/                   # ETL, Pandera DQ, Feature Engineering, ML, Inference, Benchmark, Idempotency, Visuals
 ├── notebooks/             # EDA та діагностика якості даних
-├── docs/                  # Верифікований список джерел (sources.md)
-└── artifacts/             # JSON-метрики, графіки (300 DPI), діаграми, скриншоти UI
+├── docs/                  # Верифікований список джерел за ДСТУ 8302:2015 (sources.md)
+└── artifacts/             # JSON/CSV-метрики, графіки (300 DPI), діаграми, скриншоти UI
 ```
 
 ## Швидкий запуск у Docker
 ```powershell
-docker compose -f docker/docker-compose.yml up -d --build
-docker compose -f docker/docker-compose.yml exec airflow-scheduler airflow dags trigger aviation_etl_ml_pipeline
-docker compose -f docker/docker-compose.yml --profile benchmark run --rm benchmark-runner python -m src.benchmark_orchestrators
+Copy-Item .env.example .env   # заповнити локальні паролі та AIRFLOW_WEBSERVER_SECRET_KEY
+docker compose --env-file .env -f docker/docker-compose.yml --profile benchmark up -d --build
+docker exec aviation_airflow_scheduler airflow dags trigger aviation_etl_ml_pipeline
+docker exec aviation_airflow_scheduler python -m src.verify_idempotency --mode pre
+docker exec aviation_airflow_scheduler airflow dags trigger aviation_etl_ml_pipeline
+docker exec aviation_airflow_scheduler python -m src.verify_idempotency --mode post
+docker exec aviation_airflow_scheduler python -m src.verify_idempotency --mode compare
+python -m src.benchmark_orchestrators --trials 6
+python -m src.generate_visuals
 ```
-- **Airflow UI:** http://localhost:8080 (`admin` / `admin`)
+- **Airflow UI:** http://localhost:8080 (облікові дані з `.env`: `AIRFLOW_ADMIN_USER` / `AIRFLOW_ADMIN_PASSWORD`)
 - **MLflow UI:** http://localhost:5000

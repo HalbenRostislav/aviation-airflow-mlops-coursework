@@ -4,7 +4,7 @@ import json
 import time
 from typing import Any
 
-from src.config import ARTIFACTS_DIR, SQL_DIR
+from src.config import ARTIFACTS_DIR, SQL_DIR, TRAIN_END_MONTH
 from src.db_utils import get_connection, query_dataframe, run_sql_file
 
 
@@ -114,9 +114,9 @@ def build_star_schema_gold() -> dict[str, Any]:
                 """
             )
 
-            # 4. fact_flights (joined with Silver weather + dimension surrogate keys)
+            # 4. fact_flights (joined with Silver weather + dimension surrogate keys; train-only fallback medians)
             cur.execute(
-                """
+                f"""
                 WITH weather_defaults AS (
                     SELECT
                         PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY temp) AS med_temp,
@@ -126,6 +126,7 @@ def build_star_schema_gold() -> dict[str, Any]:
                         PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY pressure) AS med_pressure,
                         PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY visib) AS med_visib
                     FROM silver.weather_clean
+                    WHERE month <= {TRAIN_END_MONTH}
                 )
                 INSERT INTO gold.fact_flights (
                     flight_key, date_sk, airline_sk, origin_airport_sk, dest_airport_sk,

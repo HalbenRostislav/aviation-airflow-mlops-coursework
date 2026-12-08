@@ -1,54 +1,437 @@
 {
-  "benchmark_scope": "Bronze -> Silver ETL (186,481 raw -> 183,065 validated rows) against PostgreSQL 16 using shared src/silver_core.py",
+  "generated_at": "2026-12-08T08:28:34.634542+00:00",
+  "benchmark_scope": "Identical 5-table Bronze -> Silver ETL + Pandera DQ (flights, weather, airlines, airports, planes) using shared src/silver_core.py against PostgreSQL 16",
+  "methodology": {
+    "trials_per_tool": 6,
+    "cold_trials": 1,
+    "warm_trials": 5,
+    "timing_metrics": "Unified end-to-end wall_time_sec AND in-task task_time_sec for all three tools",
+    "ram_metrics": "Unified docker stats container peak/idle MiB (1 MiB = 1024^2 B) + in-process peak RSS MiB",
+    "loc_metric": "Orchestration wrapper LOC exclusively for the identical bronze->silver step"
+  },
+  "shared_silver_core_loc": 343,
+  "airflow_full_6task_dag_loc": 50,
   "airflow": {
-    "version": "2.10.5 (LocalExecutor)",
-    "trials": 2,
-    "durations_sec": [7.01, 6.4],
-    "duration_sec": 6.705,
-    "std_duration_sec": 0.431,
-    "peak_ram_mb": 815.2,
-    "idle_ram_mb": 500.8,
-    "orchestration_loc": 50,
-    "orchestration_loc_note": "Full 6-task TaskFlow API DAG in dags/aviation_etl_ml_dag.py",
-    "all_task_durations_run1_sec": {
-      "ingest_bronze": 38.64,
-      "validate_and_clean_silver": 7.01,
-      "build_star_schema_gold": 23.44,
-      "feature_engineering": 4.65,
-      "train_and_register_ml": 215.36,
-      "batch_inference_to_gold": 9.5
+    "tool": "airflow",
+    "version": "Apache Airflow 2.10.5 (LocalExecutor, dags test)",
+    "mem_scope": "scheduler + webserver containers (MiB)",
+    "total_trials": 6,
+    "warm_trials": 5,
+    "tables_written": 5,
+    "total_rows_written": 200045,
+    "cold_wall_time_sec": 16.844,
+    "cold_task_time_sec": 9.494,
+    "wall_time_all_sec": {
+      "mean": 16.688,
+      "median": 16.483,
+      "std": 0.805,
+      "min": 16.027,
+      "max": 18.197
     },
-    "all_task_durations_run2_sec": {
-      "ingest_bronze": 33.44,
-      "validate_and_clean_silver": 6.4,
-      "build_star_schema_gold": 20.0,
-      "feature_engineering": 4.47,
-      "train_and_register_ml": 132.4,
-      "batch_inference_to_gold": 6.77
-    }
+    "wall_time_warm_sec": {
+      "mean": 16.657,
+      "median": 16.305,
+      "std": 0.896,
+      "min": 16.027,
+      "max": 18.197
+    },
+    "task_time_warm_sec": {
+      "mean": 9.469,
+      "median": 9.284,
+      "std": 0.453,
+      "min": 9.123,
+      "max": 10.221
+    },
+    "container_idle_ram_mib": 1554.1,
+    "container_peak_ram_mib": {
+      "mean": 2629.698,
+      "median": 2631.15,
+      "std": 6.528,
+      "min": 2621.73,
+      "max": 2638.34
+    },
+    "container_ram_delta_mib": {
+      "mean": 1073.118,
+      "median": 1072.83,
+      "std": 1.939,
+      "min": 1070.45,
+      "max": 1075.17
+    },
+    "proc_peak_rss_mib": {
+      "mean": 676.886,
+      "median": 676.77,
+      "std": 0.424,
+      "min": 676.41,
+      "max": 677.56
+    },
+    "orchestration_wrapper_loc": 30,
+    "trials": [
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 16.844,
+        "task_time_sec": 9.494,
+        "orchestrator_overhead_sec": 7.35,
+        "container_idle_ram_mib": 1541.7,
+        "container_peak_ram_mib": 2613.14,
+        "container_ram_delta_mib": 1071.44,
+        "proc_peak_rss_mib": 676.3,
+        "trial": 1,
+        "phase": "cold"
+      },
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 16.305,
+        "task_time_sec": 9.284,
+        "orchestrator_overhead_sec": 7.021,
+        "container_idle_ram_mib": 1548.9,
+        "container_peak_ram_mib": 2621.73,
+        "container_ram_delta_mib": 1072.83,
+        "proc_peak_rss_mib": 676.77,
+        "trial": 2,
+        "phase": "warm"
+      },
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 16.093,
+        "task_time_sec": 9.123,
+        "orchestrator_overhead_sec": 6.97,
+        "container_idle_ram_mib": 1552.6,
+        "container_peak_ram_mib": 2624.9,
+        "container_ram_delta_mib": 1072.3,
+        "proc_peak_rss_mib": 676.74,
+        "trial": 3,
+        "phase": "warm"
+      },
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 16.027,
+        "task_time_sec": 9.164,
+        "orchestrator_overhead_sec": 6.863,
+        "container_idle_ram_mib": 1557.2,
+        "container_peak_ram_mib": 2632.37,
+        "container_ram_delta_mib": 1075.17,
+        "proc_peak_rss_mib": 677.56,
+        "trial": 4,
+        "phase": "warm"
+      },
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 16.662,
+        "task_time_sec": 9.552,
+        "orchestrator_overhead_sec": 7.11,
+        "container_idle_ram_mib": 1560.7,
+        "container_peak_ram_mib": 2631.15,
+        "container_ram_delta_mib": 1070.45,
+        "proc_peak_rss_mib": 676.95,
+        "trial": 5,
+        "phase": "warm"
+      },
+      {
+        "tool": "airflow",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 18.197,
+        "task_time_sec": 10.221,
+        "orchestrator_overhead_sec": 7.976,
+        "container_idle_ram_mib": 1563.5,
+        "container_peak_ram_mib": 2638.34,
+        "container_ram_delta_mib": 1074.84,
+        "proc_peak_rss_mib": 676.41,
+        "trial": 6,
+        "phase": "warm"
+      }
+    ]
   },
   "prefect": {
-    "version": "3.3.7 (ephemeral local server)",
-    "trials": 3,
-    "rows_loaded": 183065,
-    "durations_sec": [33.094, 17.656, 16.667],
-    "duration_sec": 22.472,
-    "warm_mean_duration_sec": 17.162,
-    "std_duration_sec": 9.212,
-    "peak_ram_mb": 713.36,
-    "peak_ram_trials_mb": [710.5, 705.34, 724.25],
-    "orchestration_loc": 59
+    "tool": "prefect",
+    "version": "Prefect 3.3.x (ephemeral local server)",
+    "mem_scope": "benchmark-runner container (MiB)",
+    "total_trials": 6,
+    "warm_trials": 5,
+    "tables_written": 5,
+    "total_rows_written": 200045,
+    "cold_wall_time_sec": 38.296,
+    "cold_task_time_sec": 8.506,
+    "wall_time_all_sec": {
+      "mean": 23.408,
+      "median": 20.422,
+      "std": 7.296,
+      "min": 20.213,
+      "max": 38.296
+    },
+    "wall_time_warm_sec": {
+      "mean": 20.431,
+      "median": 20.345,
+      "std": 0.22,
+      "min": 20.213,
+      "max": 20.779
+    },
+    "task_time_warm_sec": {
+      "mean": 7.969,
+      "median": 7.99,
+      "std": 0.083,
+      "min": 7.845,
+      "max": 8.064
+    },
+    "container_idle_ram_mib": 111.88,
+    "container_peak_ram_mib": {
+      "mean": 781.68,
+      "median": 774.8,
+      "std": 52.875,
+      "min": 718.4,
+      "max": 865.4
+    },
+    "container_ram_delta_mib": {
+      "mean": 647.566,
+      "median": 628.2,
+      "std": 37.667,
+      "min": 624.0,
+      "max": 713.1
+    },
+    "proc_peak_rss_mib": {
+      "mean": 652.21,
+      "median": 646.24,
+      "std": 8.519,
+      "min": 645.77,
+      "max": 661.68
+    },
+    "orchestration_wrapper_loc": 15,
+    "trials": [
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 38.296,
+        "task_time_sec": 8.506,
+        "orchestrator_overhead_sec": 29.79,
+        "container_idle_ram_mib": 0.69,
+        "container_peak_ram_mib": 784.6,
+        "container_ram_delta_mib": 783.91,
+        "proc_peak_rss_mib": 646.21,
+        "trial": 1,
+        "phase": "cold"
+      },
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 20.499,
+        "task_time_sec": 7.99,
+        "orchestrator_overhead_sec": 12.509,
+        "container_idle_ram_mib": 72.27,
+        "container_peak_ram_mib": 718.4,
+        "container_ram_delta_mib": 646.13,
+        "proc_peak_rss_mib": 646.24,
+        "trial": 2,
+        "phase": "warm"
+      },
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 20.318,
+        "task_time_sec": 8.064,
+        "orchestrator_overhead_sec": 12.254,
+        "container_idle_ram_mib": 144.6,
+        "container_peak_ram_mib": 771.0,
+        "container_ram_delta_mib": 626.4,
+        "proc_peak_rss_mib": 661.68,
+        "trial": 3,
+        "phase": "warm"
+      },
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 20.213,
+        "task_time_sec": 7.845,
+        "orchestrator_overhead_sec": 12.368,
+        "container_idle_ram_mib": 150.6,
+        "container_peak_ram_mib": 778.8,
+        "container_ram_delta_mib": 628.2,
+        "proc_peak_rss_mib": 645.96,
+        "trial": 4,
+        "phase": "warm"
+      },
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 20.345,
+        "task_time_sec": 7.937,
+        "orchestrator_overhead_sec": 12.408,
+        "container_idle_ram_mib": 150.8,
+        "container_peak_ram_mib": 774.8,
+        "container_ram_delta_mib": 624.0,
+        "proc_peak_rss_mib": 661.4,
+        "trial": 5,
+        "phase": "warm"
+      },
+      {
+        "tool": "prefect",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 20.779,
+        "task_time_sec": 8.011,
+        "orchestrator_overhead_sec": 12.768,
+        "container_idle_ram_mib": 152.3,
+        "container_peak_ram_mib": 865.4,
+        "container_ram_delta_mib": 713.1,
+        "proc_peak_rss_mib": 645.77,
+        "trial": 6,
+        "phase": "warm"
+      }
+    ]
   },
   "luigi": {
-    "version": "3.8.1 (local scheduler)",
-    "trials": 3,
-    "rows_loaded": 183065,
-    "durations_sec": [8.481, 8.885, 8.411],
-    "duration_sec": 8.592,
-    "std_duration_sec": 0.256,
-    "peak_ram_mb": 612.63,
-    "peak_ram_trials_mb": [613.34, 606.58, 617.97],
-    "orchestration_loc": 71
-  },
-  "shared_silver_core_loc": 200
+    "tool": "luigi",
+    "version": "Luigi 3.8.x (local scheduler)",
+    "mem_scope": "benchmark-runner container (MiB)",
+    "total_trials": 6,
+    "warm_trials": 5,
+    "tables_written": 5,
+    "total_rows_written": 200045,
+    "cold_wall_time_sec": 9.559,
+    "cold_task_time_sec": 7.815,
+    "wall_time_all_sec": {
+      "mean": 9.882,
+      "median": 10.016,
+      "std": 0.302,
+      "min": 9.447,
+      "max": 10.184
+    },
+    "wall_time_warm_sec": {
+      "mean": 9.946,
+      "median": 10.049,
+      "std": 0.288,
+      "min": 9.447,
+      "max": 10.184
+    },
+    "task_time_warm_sec": {
+      "mean": 8.201,
+      "median": 8.319,
+      "std": 0.224,
+      "min": 7.816,
+      "max": 8.347
+    },
+    "container_idle_ram_mib": 158.23,
+    "container_peak_ram_mib": {
+      "mean": 625.6,
+      "median": 639.2,
+      "std": 30.849,
+      "min": 570.7,
+      "max": 642.4
+    },
+    "container_ram_delta_mib": {
+      "mean": 466.32,
+      "median": 480.9,
+      "std": 31.852,
+      "min": 409.8,
+      "max": 485.3
+    },
+    "proc_peak_rss_mib": {
+      "mean": 548.89,
+      "median": 548.8,
+      "std": 0.309,
+      "min": 548.64,
+      "max": 549.43
+    },
+    "orchestration_wrapper_loc": 20,
+    "trials": [
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 9.559,
+        "task_time_sec": 7.815,
+        "orchestrator_overhead_sec": 1.744,
+        "container_idle_ram_mib": 153.0,
+        "container_peak_ram_mib": 636.1,
+        "container_ram_delta_mib": 483.1,
+        "proc_peak_rss_mib": 549.05,
+        "trial": 1,
+        "phase": "cold"
+      },
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 9.983,
+        "task_time_sec": 8.193,
+        "orchestrator_overhead_sec": 1.79,
+        "container_idle_ram_mib": 153.9,
+        "container_peak_ram_mib": 639.2,
+        "container_ram_delta_mib": 485.3,
+        "proc_peak_rss_mib": 548.8,
+        "trial": 2,
+        "phase": "warm"
+      },
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 10.068,
+        "task_time_sec": 8.329,
+        "orchestrator_overhead_sec": 1.739,
+        "container_idle_ram_mib": 160.2,
+        "container_peak_ram_mib": 634.3,
+        "container_ram_delta_mib": 474.1,
+        "proc_peak_rss_mib": 548.64,
+        "trial": 3,
+        "phase": "warm"
+      },
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 10.049,
+        "task_time_sec": 8.319,
+        "orchestrator_overhead_sec": 1.73,
+        "container_idle_ram_mib": 160.5,
+        "container_peak_ram_mib": 641.4,
+        "container_ram_delta_mib": 480.9,
+        "proc_peak_rss_mib": 548.77,
+        "trial": 4,
+        "phase": "warm"
+      },
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 10.184,
+        "task_time_sec": 8.347,
+        "orchestrator_overhead_sec": 1.837,
+        "container_idle_ram_mib": 160.9,
+        "container_peak_ram_mib": 570.7,
+        "container_ram_delta_mib": 409.8,
+        "proc_peak_rss_mib": 549.43,
+        "trial": 5,
+        "phase": "warm"
+      },
+      {
+        "tool": "luigi",
+        "total_rows_written": 200045,
+        "tables_written": 5,
+        "wall_time_sec": 9.447,
+        "task_time_sec": 7.816,
+        "orchestrator_overhead_sec": 1.631,
+        "container_idle_ram_mib": 160.9,
+        "container_peak_ram_mib": 642.4,
+        "container_ram_delta_mib": 481.5,
+        "proc_peak_rss_mib": 548.81,
+        "trial": 6,
+        "phase": "warm"
+      }
+    ]
+  }
 }

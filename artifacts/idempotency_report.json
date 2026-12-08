@@ -1,0 +1,138 @@
+{
+  "verified_at": "2026-12-08T08:21:41.207113+00:00",
+  "pre_captured_at": "2026-12-08T07:15:06.213102+00:00",
+  "post_captured_at": "2026-12-08T08:21:39.517925+00:00",
+  "tables_checked": 16,
+  "idempotency_verified": true,
+  "differences": [],
+  "table_results": {
+    "bronze.raw_flights": {
+      "row_count": 186481,
+      "pk_duplicates": null,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "6d920623fb1a0b7477b16ba185af6090e515912be8e52603c3aa64f57a3d01bc",
+      "passed": true
+    },
+    "bronze.raw_weather": {
+      "row_count": 10871,
+      "pk_duplicates": null,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "cfdab453ca27c9f734f21be8f6413b824d678c8225b9a25ed4a50bc4ef03affe",
+      "passed": true
+    },
+    "bronze.raw_airlines": {
+      "row_count": 14,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "07e3f0aebaf96fb830e8f219067456b586191d803eaeb597884c1afe8ad11e57",
+      "passed": true
+    },
+    "bronze.raw_airports": {
+      "row_count": 1255,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "44557e1a0e373c49612d369ffc76063b00efa116d94fd1ac4d931e592ab5aca1",
+      "passed": true
+    },
+    "bronze.raw_planes": {
+      "row_count": 4840,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "d76fe9256675318a3b935be14857ee683243430a3503981a0e8c88cb05da9dae",
+      "passed": true
+    },
+    "silver.flights_clean": {
+      "row_count": 183065,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "c00eea4e5fa830a42d0cc6fa04e29541e916060ed8d3725e47e5837fd3cf47e7",
+      "passed": true
+    },
+    "silver.weather_clean": {
+      "row_count": 10871,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "16ec01fc4fc53e27cd04de10e260a304039e00e9f66d2c238937381646bb1a79",
+      "passed": true
+    },
+    "silver.airlines_clean": {
+      "row_count": 14,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "07e3f0aebaf96fb830e8f219067456b586191d803eaeb597884c1afe8ad11e57",
+      "passed": true
+    },
+    "silver.airports_clean": {
+      "row_count": 1255,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "44557e1a0e373c49612d369ffc76063b00efa116d94fd1ac4d931e592ab5aca1",
+      "passed": true
+    },
+    "silver.planes_clean": {
+      "row_count": 4840,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "9acc2c222b9793ecce6227c8955622df1462aa1e50ab9605ff62a0a4a00ee6e8",
+      "passed": true
+    },
+    "gold.dim_date": {
+      "row_count": 151,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "335c956458c9f5693c5a44cfa0cf450baad9c5c673fd0455348f7dd499263ea7",
+      "passed": true
+    },
+    "gold.dim_airline": {
+      "row_count": 14,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "8c18313c93f1760623fb43eb22df90d1b7c748e53c7d2d7575dbabe2939476d9",
+      "passed": true
+    },
+    "gold.dim_airport": {
+      "row_count": 1255,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "e5df1bb4f8221889055145dcd2485abbaccd5999aaac04519d80db7c8f0b6008",
+      "passed": true
+    },
+    "gold.dim_route_clusters": {
+      "row_count": 221,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "f454943cd9efe29b5153e177ab92deb8889f3ac9b0f704742fe1dd0d875f5ec1",
+      "passed": true
+    },
+    "gold.fact_flights": {
+      "row_count": 183065,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "8e73f093438a3d98cd37c4d932ae25e6c141c34016f3ab5bd986cd7035242688",
+      "passed": true
+    },
+    "gold.ml_flight_predictions": {
+      "row_count": 38447,
+      "pk_duplicates": 0,
+      "count_match": true,
+      "content_hash_match": true,
+      "content_sha256": "ded97d2dee8955fdbc1e3dc9f9462d083e7342eadc92505c823fdd6d6ec72e97",
+      "passed": true
+    }
+  }
+}

@@ -1,6 +1,16 @@
 {
-  "validated_at": "2026-12-07T10:36:17.746204+00:00",
+  "validated_at": "2026-12-08T07:16:21.564558+00:00",
   "schema_framework": "pandera==0.22.1",
+  "weather_imputation_strategy": "causal_ffill_6h_then_past_expanding_train_only_fallback",
+  "train_end_month": 3,
+  "weather_t0_default_fills": {
+    "temp": 0,
+    "dewp": 0,
+    "humid": 0,
+    "wind_speed": 0,
+    "pressure": 0,
+    "visib": 0
+  },
   "raw_flights_rows": 186481,
   "clean_flights_rows": 183065,
   "dropped_cancelled_rows": 3410,
@@ -92,6 +102,7 @@
     }
   ],
   "all_checks_passed": true,
+  "target_schema": "silver",
   "silver_row_counts": {
     "silver.flights_clean": 183065,
     "silver.weather_clean": 10871,
@@ -99,5 +110,6 @@
     "silver.airports_clean": 1255,
     "silver.planes_clean": 4840
   },
-  "elapsed_sec": 5.36
+  "total_silver_rows_written": 200045,
+  "elapsed_sec": 8.846
 }

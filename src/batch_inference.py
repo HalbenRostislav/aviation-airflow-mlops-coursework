@@ -49,7 +49,6 @@ def batch_inference_to_gold() -> dict[str, Any]:
     ]
     loaded_rows = truncate_and_copy(out_df, "gold.ml_flight_predictions", columns=cols)
 
-    # Update db_stats.json with final gold table counts and risk distribution
     stats_path = ARTIFACTS_DIR / "db_stats.json"
     stats = json.loads(stats_path.read_text(encoding="utf-8"))
     for tbl in ["gold.dim_route_clusters", "gold.ml_flight_predictions"]:
@@ -60,6 +59,7 @@ def batch_inference_to_gold() -> dict[str, Any]:
     stats["inference_summary"] = {
         "model_name": f"{REGISTERED_MODEL_NAME}@champion",
         "model_version": str(mv.version),
+        "champion_model": ml_metrics["champion_model"],
         "predicted_rows": loaded_rows,
         "threshold": threshold,
         "risk_tier_counts": {k: int(v) for k, v in tier_dist.items()},

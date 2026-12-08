@@ -1,0 +1,4 @@
+tool,version,tables_written,total_rows_written,total_trials,warm_trials,cold_wall_time_sec,warm_wall_mean_sec,warm_wall_median_sec,warm_wall_std_sec,warm_task_mean_sec,warm_task_median_sec,warm_task_std_sec,container_idle_ram_mib,container_peak_ram_mean_mib,container_ram_delta_mean_mib,proc_peak_rss_mean_mib,orchestration_wrapper_loc
+airflow,"Apache Airflow 2.10.5 (LocalExecutor, dags test)",5,200045,6,5,16.844,16.657,16.305,0.896,9.469,9.284,0.453,1554.1,2629.698,1073.118,676.886,30
+prefect,Prefect 3.3.x (ephemeral local server),5,200045,6,5,38.296,20.431,20.345,0.22,7.969,7.99,0.083,111.88,781.68,647.566,652.21,15
+luigi,Luigi 3.8.x (local scheduler),5,200045,6,5,9.559,9.946,10.049,0.288,8.201,8.319,0.224,158.23,625.6,466.32,548.89,20

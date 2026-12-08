@@ -300,16 +300,17 @@
       "avg_arr_delay": 4.69
     }
   ],
-  "elapsed_sec": 19.244,
+  "elapsed_sec": 36.949,
   "inference_summary": {
     "model_name": "flight_delay_classifier@champion",
     "model_version": "2",
+    "champion_model": "LightGBM",
     "predicted_rows": 38447,
-    "threshold": 0.51,
+    "threshold": 0.55,
     "risk_tier_counts": {
-      "Середній": 25361,
-      "Низький": 7851,
-      "Високий": 5235
+      "Середній": 17709,
+      "Високий": 11868,
+      "Низький": 8870
     }
   }
 }

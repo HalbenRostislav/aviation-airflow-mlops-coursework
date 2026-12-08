@@ -1,5 +1,14 @@
 {
   "total_rows": 183065,
+  "prediction_horizon_hours": 2,
+  "weather_lag_hours": 2,
+  "queue_lag_window_hours": [
+    4,
+    2
+  ],
+  "queue_lag_definition": "actual_departures_completed_strictly_before_T_minus_2h",
+  "scheduled_congestion_source": "bronze.raw_flights (full timetable including later-cancelled flights)",
+  "target_encoding_strategy": "causal_daily_expanding_window_train_and_train_only_val_test",
   "numeric_features": [
     "month",
     "day_of_week",
@@ -15,14 +24,14 @@
     "aircraft_age",
     "plane_seats",
     "plane_engines",
-    "temp_f",
-    "dewp_f",
-    "humid_pct",
-    "wind_speed_mph",
-    "precip_in",
-    "visib_miles",
-    "pressure_mb",
-    "bad_weather_flag",
+    "temp_f_lag2h",
+    "dewp_f_lag2h",
+    "humid_pct_lag2h",
+    "wind_speed_mph_lag2h",
+    "precip_in_lag2h",
+    "visib_miles_lag2h",
+    "pressure_mb_lag2h",
+    "bad_weather_flag_lag2h",
     "origin_hourly_flights",
     "dest_hourly_arrivals",
     "origin_prev_dep_delay_rate",
@@ -52,7 +61,8 @@
     "dep_delay_min",
     "dep_time",
     "arr_time",
-    "air_time_min"
+    "air_time_min",
+    "t0_departure_hour_weather"
   ],
-  "elapsed_sec": 3.618
+  "elapsed_sec": 5.956
 }

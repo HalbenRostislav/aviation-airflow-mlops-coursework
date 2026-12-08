@@ -66,11 +66,11 @@ def _best_f1_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> float:
 
 
 def _eval_binary(y_true: np.ndarray, y_prob: np.ndarray, threshold: float) -> dict[str, Any]:
+    """Compute classification metrics; PR-AUC is computed via sklearn.metrics.average_precision_score."""
     y_pred = (y_prob >= threshold).astype(int)
     fpr, tpr, _ = roc_curve(y_true, y_prob)
     prec_curve, rec_curve, _ = precision_recall_curve(y_true, y_prob)
 
-    # Downsample curves cleanly to <= 120 points for compact JSON
     roc_idx = np.linspace(0, len(fpr) - 1, min(len(fpr), 120), dtype=int)
     pr_idx = np.linspace(0, len(prec_curve) - 1, min(len(prec_curve), 120), dtype=int)
 
@@ -154,6 +154,11 @@ def _train_classification() -> dict[str, Any]:
     mlflow.set_experiment(EXPERIMENT_CLASSIFICATION)
     client = MlflowClient()
 
+    # =========================================================================
+    # PHASE A: Hyperparameter tuning, threshold optimization, and champion
+    # selection strictly on validation split (April). X_test/y_test are NEVER
+    # evaluated or logged inside this loop.
+    # =========================================================================
     model_summaries: list[dict[str, Any]] = []
     champion_candidate: dict[str, Any] | None = None
     champion_pipeline: Pipeline | None = None
@@ -175,37 +180,32 @@ def _train_classification() -> dict[str, Any]:
             train_sec = round(time.perf_counter() - t_start, 3)
 
             val_prob = pipe.predict_proba(X_val)[:, 1]
-            val_roc = float(roc_auc_score(y_val, val_prob))
-            val_pr = float(average_precision_score(y_val, val_prob))
             opt_thr = _best_f1_threshold(y_val, val_prob)
-
-            test_prob = pipe.predict_proba(X_test)[:, 1]
-            test_metrics_opt = _eval_binary(y_test, test_prob, opt_thr)
-            test_metrics_05 = _eval_binary(y_test, test_prob, 0.50)
+            val_metrics_opt = _eval_binary(y_val, val_prob, opt_thr)
+            val_metrics_05 = _eval_binary(y_val, val_prob, 0.50)
 
             run_name = f"{model_name}_cfg{idx}"
             with mlflow.start_run(run_name=run_name) as run:
+                mlflow.set_tag("evaluation_role", "validation_model_selection")
                 mlflow.log_param("model_family", model_name)
-                mlflow.log_param("opt_threshold", opt_thr)
+                mlflow.log_param("opt_threshold_val", opt_thr)
                 for pk, pv in params.items():
                     mlflow.log_param(pk, pv)
                 mlflow.log_metrics({
-                    "val_roc_auc": round(val_roc, 4),
-                    "val_pr_auc": round(val_pr, 4),
-                    "test_accuracy": test_metrics_opt["accuracy"],
-                    "test_precision": test_metrics_opt["precision"],
-                    "test_recall": test_metrics_opt["recall"],
-                    "test_f1": test_metrics_opt["f1"],
-                    "test_roc_auc": test_metrics_opt["roc_auc"],
-                    "test_pr_auc": test_metrics_opt["pr_auc"],
-                    "test_f1_thr05": test_metrics_05["f1"],
+                    "val_accuracy": val_metrics_opt["accuracy"],
+                    "val_precision": val_metrics_opt["precision"],
+                    "val_recall": val_metrics_opt["recall"],
+                    "val_f1": val_metrics_opt["f1"],
+                    "val_roc_auc": val_metrics_opt["roc_auc"],
+                    "val_pr_auc": val_metrics_opt["pr_auc"],
+                    "val_f1_thr05": val_metrics_05["f1"],
                     "train_time_sec": train_sec,
                 })
                 mlflow.sklearn.log_model(pipe, artifact_path="model")
                 run_id = run.info.run_id
 
-            if val_roc > best_val_roc:
-                best_val_roc = val_roc
+            if val_metrics_opt["roc_auc"] > best_val_roc:
+                best_val_roc = val_metrics_opt["roc_auc"]
                 best_pipe = pipe
                 best_run = run_id
                 best_entry = {
@@ -213,11 +213,12 @@ def _train_classification() -> dict[str, Any]:
                     "best_params": params,
                     "mlflow_run_id": run_id,
                     "train_time_sec": train_sec,
-                    "val_roc_auc": round(val_roc, 4),
-                    "val_pr_auc": round(val_pr, 4),
-                    "test_metrics": test_metrics_opt,
-                    "test_metrics_thr05": {
-                        k: test_metrics_05[k] for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]
+                    "val_roc_auc": val_metrics_opt["roc_auc"],
+                    "val_pr_auc": val_metrics_opt["pr_auc"],
+                    "opt_threshold": opt_thr,
+                    "val_metrics": val_metrics_opt,
+                    "val_metrics_thr05": {
+                        k: val_metrics_05[k] for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]
                     },
                 }
 
@@ -231,12 +232,41 @@ def _train_classification() -> dict[str, Any]:
 
     assert champion_candidate is not None and champion_pipeline is not None and champion_run_id is not None
 
-    # Register champion model in MLflow Model Registry
+    # Register locked champion in MLflow Model Registry BEFORE touching hold-out test set
     model_uri = f"runs:/{champion_run_id}/model"
     reg = mlflow.register_model(model_uri=model_uri, name=REGISTERED_MODEL_NAME)
     client.set_registered_model_alias(REGISTERED_MODEL_NAME, "champion", reg.version)
 
-    # Extract top-15 feature importances from champion (or best tree model)
+    # =========================================================================
+    # PHASE B: Single final hold-out test evaluation (May) strictly for the
+    # locked champion model with its validation-frozen probability threshold.
+    # =========================================================================
+    champion_thr = float(champion_candidate["opt_threshold"])
+    test_prob = champion_pipeline.predict_proba(X_test)[:, 1]
+    final_test_metrics_opt = _eval_binary(y_test, test_prob, champion_thr)
+    final_test_metrics_05 = _eval_binary(y_test, test_prob, 0.50)
+
+    with mlflow.start_run(run_name=f"{champion_candidate['model_name']}_FINAL_HOLDOUT_TEST") as eval_run:
+        mlflow.set_tag("evaluation_role", "single_final_holdout_test")
+        mlflow.set_tag("champion_source_run_id", champion_run_id)
+        mlflow.log_params({
+            "champion_model": champion_candidate["model_name"],
+            "registered_model_version": str(reg.version),
+            "frozen_threshold_from_val": champion_thr,
+            "pr_auc_metric": "sklearn.metrics.average_precision_score",
+        })
+        mlflow.log_metrics({
+            "final_test_accuracy": final_test_metrics_opt["accuracy"],
+            "final_test_precision": final_test_metrics_opt["precision"],
+            "final_test_recall": final_test_metrics_opt["recall"],
+            "final_test_f1": final_test_metrics_opt["f1"],
+            "final_test_roc_auc": final_test_metrics_opt["roc_auc"],
+            "final_test_pr_auc": final_test_metrics_opt["pr_auc"],
+            "final_test_f1_thr05": final_test_metrics_05["f1"],
+        })
+        final_eval_run_id = eval_run.info.run_id
+
+    # Extract top-20 feature importances from champion
     prep: ColumnTransformer = champion_pipeline.named_steps["prep"]
     clf = champion_pipeline.named_steps["clf"]
     feat_names = list(prep.get_feature_names_out())
@@ -257,11 +287,14 @@ def _train_classification() -> dict[str, Any]:
 
     ml_report = {
         "experiment_name": EXPERIMENT_CLASSIFICATION,
+        "evaluation_protocol": "strict_chronological_val_selection_single_champion_holdout_test",
+        "pr_auc_metric": "sklearn.metrics.average_precision_score",
         "registered_model_name": REGISTERED_MODEL_NAME,
         "registered_model_version": str(reg.version),
         "champion_model": champion_candidate["model_name"],
-        "champion_threshold": champion_candidate["test_metrics"]["threshold"],
+        "champion_threshold": champion_thr,
         "champion_run_id": champion_run_id,
+        "final_test_eval_run_id": final_eval_run_id,
         "split_sizes": {"train": len(train_df), "val": len(val_df), "test": len(test_df)},
         "positive_rate": {
             "train": round(float(y_train.mean()), 4),
@@ -269,6 +302,14 @@ def _train_classification() -> dict[str, Any]:
             "test": round(float(y_test.mean()), 4),
         },
         "models": model_summaries,
+        "champion_final_test": {
+            "model_name": champion_candidate["model_name"],
+            "mlflow_run_id": final_eval_run_id,
+            "test_metrics": final_test_metrics_opt,
+            "test_metrics_thr05": {
+                k: final_test_metrics_05[k] for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]
+            },
+        },
         "top_features": imp_df[["feature_clean", "importance", "importance_pct"]].to_dict(orient="records"),
     }
     (ARTIFACTS_DIR / "ml_metrics.json").write_text(json.dumps(ml_report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -312,7 +353,9 @@ def _train_clustering() -> dict[str, Any]:
             "calinski_harabasz": round(float(calinski_harabasz_score(X_scaled, labels)), 2),
         })
 
-    # Select optimal k in [3, 4, 5] maximizing Silhouette Score for operational granularity
+    global_best_eval = max(k_eval, key=lambda x: x["silhouette"])
+    # Operational trade-off: k=2 yields the global Silhouette maximum across k=2..8,
+    # whereas k in {3, 4, 5} enables three actionable operational risk tiers (low/hub/high).
     candidate_evals = [e for e in k_eval if e["k"] in (3, 4, 5)]
     best_eval = max(candidate_evals, key=lambda x: x["silhouette"])
     best_k = int(best_eval["k"])
@@ -324,9 +367,7 @@ def _train_clustering() -> dict[str, Any]:
     routes["cluster_id"] = cluster_ids
     routes["silhouette_sample"] = np.round(sil_vals, 4)
 
-    # Assign descriptive Ukrainian labels deterministically by centroid characteristics
     centroids = routes.groupby("cluster_id")[feat_cols].mean().reset_index()
-    centroids["risk_rank"] = centroids["delay_rate_15m"].rank(ascending=True).astype(int)
     label_map: dict[int, str] = {}
     sorted_c = centroids.sort_values("delay_rate_15m").reset_index(drop=True)
     for pos, row in sorted_c.iterrows():
@@ -340,7 +381,6 @@ def _train_clustering() -> dict[str, Any]:
         else:
             label_map[cid] = "Середньоризикові сезонно-чутливі маршрути"
 
-    # Guarantee unique cluster labels if two middle clusters exist
     if len(set(label_map.values())) < len(label_map):
         names_pool = [
             "Низькоризикові стабільні маршрути",
@@ -354,7 +394,6 @@ def _train_clustering() -> dict[str, Any]:
 
     routes["cluster_label"] = routes["cluster_id"].map(label_map)
 
-    # PCA 2D projection for visualization
     pca = PCA(n_components=2, random_state=RANDOM_STATE)
     coords = pca.fit_transform(X_scaled)
     routes["pca_1"] = np.round(coords[:, 0], 4)
@@ -370,9 +409,15 @@ def _train_clustering() -> dict[str, Any]:
     mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
     mlflow.set_experiment(EXPERIMENT_CLUSTERING)
     with mlflow.start_run(run_name=f"KMeans_k{best_k}"):
-        mlflow.log_params({"algorithm": "KMeans", "optimal_k": best_k, "min_route_flights": 30})
+        mlflow.log_params({
+            "algorithm": "KMeans",
+            "selected_k": best_k,
+            "global_best_silhouette_k": int(global_best_eval["k"]),
+            "min_route_flights": 30,
+        })
         mlflow.log_metrics({
             "silhouette_score": best_eval["silhouette"],
+            "global_max_silhouette_score": global_best_eval["silhouette"],
             "davies_bouldin": best_eval["davies_bouldin"],
             "calinski_harabasz": best_eval["calinski_harabasz"],
             "routes_clustered": len(routes),
@@ -395,6 +440,13 @@ def _train_clustering() -> dict[str, Any]:
     clust_report = {
         "routes_clustered": len(routes),
         "optimal_k": best_k,
+        "global_best_silhouette_k": int(global_best_eval["k"]),
+        "global_best_silhouette_score": global_best_eval["silhouette"],
+        "selection_rationale": (
+            f"k={global_best_eval['k']} achieves the global Silhouette maximum ({global_best_eval['silhouette']:.4f}) "
+            f"over k=2..8; k={best_k} (Silhouette={best_eval['silhouette']:.4f}) is selected as an operational trade-off "
+            "to distinguish low-risk regional, high-traffic hub, and high-risk long-haul route tiers."
+        ),
         "best_metrics": best_eval,
         "k_evaluation": k_eval,
         "pca_explained_variance_ratio": [round(float(v), 4) for v in pca.explained_variance_ratio_],
@@ -413,6 +465,8 @@ def train_and_register_ml() -> dict[str, Any]:
         "stage": "train_and_register_ml",
         "champion_model": ml_report["champion_model"],
         "registered_model_version": ml_report["registered_model_version"],
+        "champion_final_test_roc_auc": ml_report["champion_final_test"]["test_metrics"]["roc_auc"],
+        "champion_final_test_pr_auc": ml_report["champion_final_test"]["test_metrics"]["pr_auc"],
         "optimal_k": clust_report["optimal_k"],
         "silhouette": clust_report["best_metrics"]["silhouette"],
         "elapsed_sec": round(time.perf_counter() - t0, 3),

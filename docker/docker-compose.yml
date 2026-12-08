@@ -5,16 +5,21 @@ x-airflow-common: &airflow-common
     dockerfile: Dockerfile.airflow
   environment:
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://postgres:postgres@postgres:5432/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_AIRFLOW_DB:-airflow}
     AIRFLOW__CORE__LOAD_EXAMPLES: "False"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
-    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
-    AIRFLOW__WEBSERVER__SECRET_KEY: aviation-coursework-secret-key
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "${AIRFLOW_EXPOSE_CONFIG:-False}"
+    AIRFLOW__WEBSERVER__SECRET_KEY: "${AIRFLOW_WEBSERVER_SECRET_KEY:?Set AIRFLOW_WEBSERVER_SECRET_KEY in .env}"
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "True"
     PYTHONPATH: /opt/airflow
-    DWH_CONN_URI: postgresql+psycopg2://postgres:postgres@postgres:5432/aviation_dwh
-    MLFLOW_TRACKING_URI: http://mlflow:5000
+    DWH_CONN_URI: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DWH_DB:-aviation_dwh}
+    MLFLOW_TRACKING_URI: "${MLFLOW_TRACKING_URI:-http://mlflow:5000}"
     PROJECT_ROOT: /opt/airflow
+    AVIATION_MONTH_START: "${AVIATION_MONTH_START:-1}"
+    AVIATION_MONTH_END: "${AVIATION_MONTH_END:-5}"
+    AVIATION_TRAIN_END_MONTH: "${AVIATION_TRAIN_END_MONTH:-3}"
+    AVIATION_VAL_MONTH: "${AVIATION_VAL_MONTH:-4}"
+    PREDICTION_HORIZON_HOURS: "${PREDICTION_HORIZON_HOURS:-2}"
   volumes:
     - ../dags:/opt/airflow/dags
     - ../src:/opt/airflow/src
@@ -27,16 +32,16 @@ services:
     image: postgres:16-alpine
     container_name: aviation_postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: postgres
+      POSTGRES_USER: "${POSTGRES_USER:?Set POSTGRES_USER in .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: "${POSTGRES_DB:-postgres}"
     ports:
       - "5432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -55,7 +60,7 @@ services:
       mlflow server
       --host 0.0.0.0
       --port 5000
-      --backend-store-uri postgresql+psycopg2://postgres:postgres@postgres:5432/mlflow
+      --backend-store-uri postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_MLFLOW_DB:-mlflow}
       --serve-artifacts
       --artifacts-destination /mlflow/artifacts
     depends_on:
@@ -71,18 +76,25 @@ services:
   airflow-init:
     <<: *airflow-common
     container_name: aviation_airflow_init
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_AIRFLOW_DB:-airflow}
+      AIRFLOW__WEBSERVER__SECRET_KEY: "${AIRFLOW_WEBSERVER_SECRET_KEY:?Set AIRFLOW_WEBSERVER_SECRET_KEY in .env}"
+      AIRFLOW_ADMIN_USER: "${AIRFLOW_ADMIN_USER:?Set AIRFLOW_ADMIN_USER in .env}"
+      AIRFLOW_ADMIN_PASSWORD: "${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}"
+      AIRFLOW_ADMIN_EMAIL: "${AIRFLOW_ADMIN_EMAIL:-admin@aviation.local}"
     entrypoint: /bin/bash
     command:
       - -c
       - |
         airflow db migrate &&
         airflow users create \
-          --username admin \
-          --password admin \
+          --username "$${AIRFLOW_ADMIN_USER}" \
+          --password "$${AIRFLOW_ADMIN_PASSWORD}" \
           --firstname Admin \
           --lastname User \
           --role Admin \
-          --email admin@aviation.local || true
+          --email "$${AIRFLOW_ADMIN_EMAIL}" || true
     depends_on:
       postgres:
         condition: service_healthy
@@ -128,10 +140,12 @@ services:
       dockerfile: Dockerfile.benchmark
     container_name: aviation_benchmark_runner
     profiles: ["benchmark"]
+    command: ["sleep", "infinity"]
     environment:
       PYTHONPATH: /opt/airflow
-      DWH_CONN_URI: postgresql+psycopg2://postgres:postgres@postgres:5432/aviation_dwh
+      DWH_CONN_URI: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DWH_DB:-aviation_dwh}
       PROJECT_ROOT: /opt/airflow
+      AVIATION_TRAIN_END_MONTH: "${AVIATION_TRAIN_END_MONTH:-3}"
     volumes:
       - ../src:/opt/airflow/src
       - ../sql:/opt/airflow/sql
