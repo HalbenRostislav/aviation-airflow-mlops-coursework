@@ -8,8 +8,13 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-import pandera as pa
-from pandera import Check, Column, DataFrameSchema
+import pandera as _pa_pkg
+try:
+    import pandera.pandas as pa
+    from pandera.pandas import Check, Column, DataFrameSchema
+except ImportError:
+    import pandera as pa
+    from pandera import Check, Column, DataFrameSchema
 
 from src.config import ARTIFACTS_DIR, SQL_DIR, TRAIN_END_MONTH
 from src.db_utils import get_connection, query_dataframe, run_sql_file, truncate_and_copy
@@ -280,7 +285,7 @@ def clean_and_validate_datasets(
 
     report = {
         "validated_at": datetime.now(timezone.utc).isoformat(),
-        "schema_framework": f"pandera=={pa.__version__}",
+        "schema_framework": f"pandera=={_pa_pkg.__version__}",
         "weather_imputation_strategy": "causal_ffill_6h_then_past_expanding_train_only_fallback",
         "train_end_month": train_end_month,
         "weather_t0_default_fills": t0_default_fills,

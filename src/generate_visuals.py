@@ -42,7 +42,11 @@ def plot_data_quality(dq: dict) -> None:
     axes[0].legend(frameon=True)
     for bar in b1:
         h = bar.get_height()
-        axes[0].text(bar.get_x() + bar.get_width() / 2, h + max(before_vals) * 0.015, f"{int(h):,}", ha="center", va="bottom", fontsize=8)
+        axes[0].text(bar.get_x() + bar.get_width() / 2, h + max(before_vals) * 0.015, f"{int(h):,}", ha="center", va="bottom", fontsize=8.5, color="#991b1b", fontweight="bold")
+    for bar in b2:
+        h = bar.get_height()
+        axes[0].text(bar.get_x() + bar.get_width() / 2, h + max(before_vals) * 0.015, f"{int(h)}", ha="center", va="bottom", fontsize=8.5, color="#15803d", fontweight="bold")
+    axes[0].set_ylim(0, max(before_vals) * 1.14)
 
     stages = [
         "Сирі записи\n(Bronze)",

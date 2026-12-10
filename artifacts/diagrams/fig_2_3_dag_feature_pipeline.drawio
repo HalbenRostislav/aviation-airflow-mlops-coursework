@@ -1,0 +1,27 @@
+<mxfile host="app.diagrams.net" type="device"><diagram name="Page-1"><mxGraphModel dx="1500" dy="620" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1500" pageHeight="620"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="2" value="Граф задач Airflow DAG aviation_etl_ml_pipeline (TaskFlow API, @daily)" style="swimlane;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="1460" height="235" as="geometry"/></mxCell><mxCell id="3" value="1. ingest_bronze&amp;#xa;5 файлів .rda -&gt;
+bronze.raw_*" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1"><mxGeometry x="42" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="4" value="2. validate_and_
+clean_silver&amp;#xa;очищення + метео
+Pandera DQ (9 / 9)" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1"><mxGeometry x="282" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="5" value="3. build_star_
+schema_gold&amp;#xa;4 виміри dim_* +
+gold.fact_flights" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1"><mxGeometry x="522" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="6" value="4. feature_
+engineering&amp;#xa;33 ознаки без витоку
+(горизонт T − 2 год)" style="rounded=1;whiteSpace=wrap;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1"><mxGeometry x="762" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="7" value="5. train_and_
+register_ml&amp;#xa;Val-відбір -&gt; 1 тест
+K-Means (k = 3)" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1"><mxGeometry x="1002" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="8" value="6. batch_inference_
+to_gold&amp;#xa;LightGBM @champion
+-&gt; 38 447 прогнозів" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1"><mxGeometry x="1242" y="82" width="212" height="138" as="geometry"/></mxCell><mxCell id="9" value="Конвеєр формування 33 ознак на горизонті T − 2 год (січень–березень train / квітень val / травень test)" style="swimlane;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="305" width="1460" height="290" as="geometry"/></mxCell><mxCell id="10" value="Метео T − 2 год (8)&amp;#xa;NOAA ASOS за 2 год:
+temp, dewp, humid, wind,
+precip, visib, pressure,
+bad_weather_flag" style="rounded=1;whiteSpace=wrap;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1"><mxGeometry x="44" y="368" width="262" height="195" as="geometry"/></mxCell><mxCell id="11" value="Часові й циклічні (9)&amp;#xa;month, day_of_week,
+sched_dep_hour, sin/cos
+години й дня тижня,
+is_weekend, is_peak" style="rounded=1;whiteSpace=wrap;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1"><mxGeometry x="331" y="368" width="262" height="195" as="geometry"/></mxCell><mxCell id="12" value="Рейс і борт FAA (8)&amp;#xa;distance, sched_elapsed
+(у UTC), вік і місця судна,
+carrier_code, origin_iata,
+dest_iata" style="rounded=1;whiteSpace=wrap;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1"><mxGeometry x="618" y="368" width="262" height="195" as="geometry"/></mxCell><mxCell id="13" value="Розклад і черги (4)&amp;#xa;плановий трафік із Bronze;
+фактичні затримки рейсів,
+що вже вилетіли у вікні
+[T − 4; T − 2) год" style="rounded=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1"><mxGeometry x="905" y="368" width="262" height="195" as="geometry"/></mxCell><mxCell id="14" value="Expanding-window TE (4)&amp;#xa;байєсівське згладжування
+carrier, route, dest,
+origin+hour лише за
+попередніми днями d' &lt; d" style="rounded=1;whiteSpace=wrap;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1"><mxGeometry x="1192" y="368" width="262" height="195" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

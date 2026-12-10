@@ -6,7 +6,6 @@ from typing import Iterable
 from urllib.parse import urlparse
 
 import pandas as pd
-import psycopg2
 
 from src.config import build_dwh_conn_uri
 
@@ -35,6 +34,8 @@ def get_psycopg2_dsn(uri: str | None = None) -> str:
 
 
 def get_connection(uri: str | None = None):
+    import psycopg2
+
     return psycopg2.connect(get_psycopg2_dsn(uri))
 
 
